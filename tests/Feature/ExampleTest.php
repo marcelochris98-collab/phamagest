@@ -2,14 +2,13 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
+    use RefreshDatabase;
+
     public function test_guests_see_the_public_landing_page(): void
     {
         $response = $this->get(route('home'));
@@ -17,6 +16,10 @@ class ExampleTest extends TestCase
         $response
             ->assertOk()
             ->assertSeeText('Votre activité pharmaceutique,')
+            ->assertSeeText('Essentiel')
+            ->assertSeeText('Croissance')
+            ->assertSeeText('Entreprise')
+            ->assertSeeText('Tarif sur demande')
             ->assertSee(route('register'))
             ->assertSee(route('login'));
     }

@@ -15,6 +15,24 @@
     </div>
 
     <div class="ml-auto flex items-center gap-3">
+        <button
+            type="button"
+            x-data="themeToggle"
+            @click="toggle()"
+            :aria-label="dark ? 'Activer le thème clair' : 'Activer le thème sombre'"
+            :aria-pressed="dark"
+            title="Changer de thème"
+            class="rounded-xl border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-100 hover:text-emerald-800"
+        >
+            <svg x-show="!dark" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg x-show="dark" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+        </button>
+
         @if (auth()->user()->isPlatformAdmin())
             <a href="{{ route('platform.dashboard') }}" class="rounded-xl px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50">
                 Plateforme

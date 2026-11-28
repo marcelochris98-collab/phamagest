@@ -11,6 +11,7 @@ use App\Http\Controllers\MedicamentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\VenteController;
+use App\Models\SubscriptionPlan;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,7 +22,9 @@ Route::get('/', function () {
 
     return auth()->check()
         ? redirect()->route('dashboard')
-        : view('welcome');
+        : view('welcome', [
+            'plans' => SubscriptionPlan::where('is_active', true)->orderBy('id')->get(),
+        ]);
 })->name('home');
 
 Route::middleware('auth')->group(function () {

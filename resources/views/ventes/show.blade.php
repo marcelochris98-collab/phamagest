@@ -19,7 +19,7 @@
         @endif
         @if ($vente->statut === \App\Enums\VenteStatut::Validee)
             @can(\App\Support\Permissions::VENTES_INVOICE)
-                <x-pharma.button :href="route('ventes.invoice', $vente)">Télécharger facture PDF</x-pharma.button>
+                <x-pharma.button :href="route('ventes.invoice', $vente)" data-no-page-loader>Télécharger facture PDF</x-pharma.button>
             @endcan
         @endif
         <x-pharma.button :href="route('ventes.index')" variant="ghost">Retour</x-pharma.button>

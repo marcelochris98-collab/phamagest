@@ -7,12 +7,14 @@
 
     <title>@yield('title', config('app.name', 'PharmaGest'))</title>
 
+    @include('layouts.partials.theme-init')
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700&display=swap" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-slate-50 text-slate-900" x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
+<body class="workspace-theme font-sans antialiased bg-slate-50 text-slate-900" x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
+    @include('layouts.partials.page-loader')
     <div class="min-h-screen flex">
         @include('layouts.partials.sidebar')
 

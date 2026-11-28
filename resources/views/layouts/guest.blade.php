@@ -7,12 +7,14 @@
 
     <title>{{ config('app.name', 'PharmaGest') }} — Espace sécurisé</title>
 
+    @include('layouts.partials.theme-init')
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700&display=swap" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white font-sans antialiased text-slate-900">
+    @include('layouts.partials.page-loader')
     <div class="min-h-screen lg:grid lg:grid-cols-2">
         <aside class="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-950 px-10 py-8 text-white lg:flex lg:flex-col xl:px-16">
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">

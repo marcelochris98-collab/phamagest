@@ -7,11 +7,13 @@
     <meta name="theme-color" content="#f6faf8">
     <title>PharmaGest — La gestion pharmaceutique, plus claire</title>
 
+    @include('layouts.partials.theme-init')
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white font-sans antialiased text-slate-900">
+<body class="landing-theme bg-white font-sans antialiased text-slate-900">
+    @include('layouts.partials.page-loader')
     <header class="relative z-10 border-b border-slate-200/70 bg-white/90 backdrop-blur">
         <nav class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8 lg:px-10" aria-label="Navigation principale">
             <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center gap-3" aria-label="PharmaGest, accueil">
@@ -30,10 +32,28 @@
             <div class="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex">
                 <a href="#fonctionnalites" class="transition hover:text-emerald-800">Fonctionnalités</a>
                 <a href="#organisation" class="transition hover:text-emerald-800">Pour votre équipe</a>
+                <a href="#forfaits" class="transition hover:text-emerald-800">Forfaits</a>
                 <a href="#questions" class="transition hover:text-emerald-800">Questions fréquentes</a>
             </div>
 
             <div class="flex shrink-0 items-center gap-3">
+                <button
+                    type="button"
+                    x-data="themeToggle"
+                    @click="toggle()"
+                    :aria-label="dark ? 'Activer le thème clair' : 'Activer le thème sombre'"
+                    :aria-pressed="dark"
+                    title="Changer de thème"
+                    class="rounded-xl border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-100 hover:text-emerald-800"
+                >
+                    <svg x-show="!dark" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M20.2 15.6A8.5 8.5 0 0 1 8.4 3.8 8.5 8.5 0 1 0 20.2 15.6Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg x-show="dark" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                </button>
                 <a href="{{ route('login') }}" class="hidden rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 sm:inline-flex">Se connecter</a>
                 <a href="{{ route('register') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2">
                     Créer mon espace
@@ -46,7 +66,7 @@
     </header>
 
     <main>
-        <section class="relative isolate overflow-hidden bg-[#f5f9f7]">
+        <section class="relative isolate overflow-hidden bg-emerald-50">
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
                 <div class="absolute -right-40 -top-56 h-[38rem] w-[38rem] rounded-full border border-emerald-900/[0.06]"></div>
                 <div class="absolute -right-20 -top-36 h-[30rem] w-[30rem] rounded-full border border-emerald-900/[0.06]"></div>
@@ -358,6 +378,72 @@
                         <p class="mt-2 text-sm leading-6 text-slate-600">Enregistrez les commandes et les ventes. Les réceptions et ventes validées alimentent l’historique de stock.</p>
                     </article>
                 </div>
+            </div>
+        </section>
+
+        <section id="forfaits" class="scroll-mt-20 border-y border-slate-100 bg-slate-50/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+            <div class="mx-auto max-w-7xl">
+                <div class="mx-auto max-w-2xl text-center">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Des offres selon votre activité</span>
+                    <h2 class="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Choisissez le rythme qui convient à votre équipe.</h2>
+                    <p class="mt-4 text-base leading-7 text-slate-600">Chaque entreprise commence par un mois d’essai. Les capacités et options dépendent du forfait choisi.</p>
+                </div>
+
+                <div class="mt-12 grid gap-5 lg:grid-cols-3">
+                    @forelse ($plans as $plan)
+                        <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-950/[0.05] sm:p-7">
+                            <div>
+                                <span class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">Forfait {{ $loop->iteration }}</span>
+                                <h3 class="mt-4 text-xl font-semibold text-slate-950">{{ $plan->name }}</h3>
+                                <p class="mt-2 text-sm leading-6 text-slate-600">
+                                    @switch($plan->slug)
+                                        @case('essentiel') Les outils essentiels pour organiser vos opérations et votre équipe. @break
+                                        @case('croissance') Plus de capacité pour accompagner une activité et une équipe en développement. @break
+                                        @case('entreprise') Une capacité étendue pour les entreprises aux besoins plus importants. @break
+                                        @default Un forfait adapté aux capacités et options affichées ci-dessous.
+                                    @endswitch
+                                </p>
+                            </div>
+
+                            <div class="mt-6 border-y border-slate-100 py-5">
+                                @if ($plan->price_fcfa !== null)
+                                    <p class="text-3xl font-bold tracking-tight text-slate-950">{{ number_format($plan->price_fcfa, 0, ',', ' ') }} <span class="text-sm font-semibold text-slate-500">FCFA / mois</span></p>
+                                @else
+                                    <p class="text-xl font-semibold text-slate-900">Tarif sur demande</p>
+                                    <p class="mt-1 text-xs text-slate-500">Le prix de cette offre n’est pas encore publié.</p>
+                                @endif
+                            </div>
+
+                            <ul class="mt-5 flex-1 space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-0.5 text-emerald-700" aria-hidden="true">✓</span>
+                                    <span>{{ $plan->user_limit ? 'Jusqu’à '.number_format($plan->user_limit, 0, ',', ' ').' utilisateur'.($plan->user_limit > 1 ? 's' : '') : 'Utilisateurs sans limite définie' }}</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-0.5 text-emerald-700" aria-hidden="true">✓</span>
+                                    <span>{{ $plan->product_limit ? 'Jusqu’à '.number_format($plan->product_limit, 0, ',', ' ').' produits' : 'Produits sans limite définie' }}</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-0.5 {{ $plan->kpis_enabled ? 'text-emerald-700' : 'text-slate-400' }}" aria-hidden="true">{{ $plan->kpis_enabled ? '✓' : '—' }}</span>
+                                    <span @class(['text-slate-500' => ! $plan->kpis_enabled])>Indicateurs KPI {{ $plan->kpis_enabled ? 'inclus' : 'non inclus' }}</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="mt-0.5 text-emerald-700" aria-hidden="true">✓</span>
+                                    <span>Un mois d’essai à la création de l’espace</span>
+                                </li>
+                            </ul>
+
+                            <a href="{{ route('register') }}" class="mt-7 inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-700 px-4 py-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-700 hover:text-white">
+                                Créer mon espace
+                                <span aria-hidden="true">→</span>
+                            </a>
+                        </article>
+                    @empty
+                        <p class="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600 lg:col-span-3">Les forfaits seront bientôt disponibles.</p>
+                    @endforelse
+                </div>
+
+                <p class="mt-6 text-center text-xs leading-5 text-slate-500">Les forfaits présentés sont informatifs. La demande et l’activation d’un forfait se font depuis votre espace ; le paiement en ligne n’est pas encore disponible.</p>
             </div>
         </section>
 

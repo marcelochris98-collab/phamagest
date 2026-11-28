@@ -110,7 +110,7 @@
 
         <div class="mt-4 space-y-2">
             @forelse ($entreprise->documents as $document)
-                <a href="{{ route('platform.documents.download', $document) }}" class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm transition hover:border-emerald-200 hover:bg-emerald-50/50">
+                <a href="{{ route('platform.documents.download', $document) }}" data-no-page-loader class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm transition hover:border-emerald-200 hover:bg-emerald-50/50">
                     <span class="font-medium text-slate-800">{{ ucfirst($document->type) }} · {{ $document->original_name }}</span>
                     <span class="shrink-0 text-xs font-semibold text-emerald-800">Télécharger</span>
                 </a>

@@ -11,3 +11,229 @@
         font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
     }
 }
+
+.page-loader-bar {
+    animation: page-loader-progress 1.15s ease-in-out infinite;
+}
+
+@keyframes page-loader-progress {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(400%);
+    }
+}
+
+html.dark .workspace-theme,
+html.dark .landing-theme {
+    background-color: #0b1220;
+    color: #e2e8f0;
+    color-scheme: dark;
+}
+
+html.dark .workspace-theme .bg-white,
+html.dark .landing-theme .bg-white,
+html.dark .workspace-theme [class~="bg-white/90"],
+html.dark .landing-theme [class~="bg-white/90"],
+html.dark .workspace-theme [class~="bg-white/80"],
+html.dark .landing-theme [class~="bg-white/80"],
+html.dark .workspace-theme [class~="bg-white/70"],
+html.dark .landing-theme [class~="bg-white/70"] {
+    background-color: #111c2c;
+}
+
+html.dark .workspace-theme .bg-slate-50,
+html.dark .landing-theme .bg-slate-50,
+html.dark .workspace-theme [class~="bg-slate-50/70"],
+html.dark .landing-theme [class~="bg-slate-50/70"],
+html.dark .workspace-theme [class~="bg-slate-50/80"],
+html.dark .landing-theme [class~="bg-slate-50/80"] {
+    background-color: #111a29;
+}
+
+html.dark .workspace-theme .bg-gray-50,
+html.dark .workspace-theme .bg-gray-100 {
+    background-color: #1e293b;
+}
+
+html.dark .workspace-theme .bg-slate-100,
+html.dark .landing-theme .bg-slate-100,
+html.dark .workspace-theme .bg-slate-200,
+html.dark .landing-theme .bg-slate-200 {
+    background-color: #1e293b;
+}
+
+html.dark .workspace-theme .bg-emerald-50,
+html.dark .landing-theme .bg-emerald-50,
+html.dark .workspace-theme .bg-emerald-100,
+html.dark .landing-theme .bg-emerald-100 {
+    background-color: #12392f;
+}
+
+html.dark .workspace-theme .bg-sky-50,
+html.dark .landing-theme .bg-sky-50,
+html.dark .workspace-theme .bg-sky-100,
+html.dark .landing-theme .bg-sky-100 {
+    background-color: #122f42;
+}
+
+html.dark .workspace-theme .bg-violet-50,
+html.dark .landing-theme .bg-violet-50,
+html.dark .workspace-theme .bg-violet-100,
+html.dark .landing-theme .bg-violet-100 {
+    background-color: #30234a;
+}
+
+html.dark .workspace-theme .bg-amber-50,
+html.dark .landing-theme .bg-amber-50,
+html.dark .workspace-theme [class~="bg-amber-50/60"],
+html.dark .landing-theme [class~="bg-amber-50/60"],
+html.dark .workspace-theme .bg-amber-100,
+html.dark .landing-theme .bg-amber-100 {
+    background-color: #422d13;
+}
+
+html.dark .workspace-theme .bg-rose-50,
+html.dark .landing-theme .bg-rose-50,
+html.dark .workspace-theme .bg-rose-100,
+html.dark .landing-theme .bg-rose-100 {
+    background-color: #44202a;
+}
+
+html.dark .workspace-theme .bg-indigo-50,
+html.dark .landing-theme .bg-indigo-50 {
+    background-color: #242a4a;
+}
+
+html.dark .workspace-theme .bg-red-50,
+html.dark .landing-theme .bg-red-50 {
+    background-color: #44202a;
+}
+
+html.dark .workspace-theme .text-slate-950,
+html.dark .landing-theme .text-slate-950,
+html.dark .workspace-theme .text-slate-900,
+html.dark .landing-theme .text-slate-900,
+html.dark .workspace-theme .text-slate-800,
+html.dark .landing-theme .text-slate-800 {
+    color: #f1f5f9;
+}
+
+html.dark .workspace-theme .text-slate-700,
+html.dark .landing-theme .text-slate-700,
+html.dark .workspace-theme .text-slate-600,
+html.dark .landing-theme .text-slate-600 {
+    color: #cbd5e1;
+}
+
+html.dark .workspace-theme .text-slate-500,
+html.dark .landing-theme .text-slate-500,
+html.dark .workspace-theme .text-slate-400,
+html.dark .landing-theme .text-slate-400 {
+    color: #94a3b8;
+}
+
+html.dark .workspace-theme .text-gray-900,
+html.dark .workspace-theme .text-gray-800 {
+    color: #f1f5f9;
+}
+
+html.dark .workspace-theme .text-gray-700,
+html.dark .workspace-theme .text-gray-600,
+html.dark .workspace-theme .text-gray-500 {
+    color: #cbd5e1;
+}
+
+html.dark .workspace-theme .text-emerald-800,
+html.dark .landing-theme .text-emerald-800,
+html.dark .workspace-theme .text-emerald-900,
+html.dark .landing-theme .text-emerald-900 {
+    color: #6ee7b7;
+}
+
+html.dark .workspace-theme .text-amber-800,
+html.dark .landing-theme .text-amber-800,
+html.dark .workspace-theme .text-amber-900,
+html.dark .landing-theme .text-amber-900,
+html.dark .workspace-theme .text-amber-950,
+html.dark .landing-theme .text-amber-950 {
+    color: #fcd34d;
+}
+
+html.dark .workspace-theme .text-sky-800,
+html.dark .landing-theme .text-sky-800 {
+    color: #7dd3fc;
+}
+
+html.dark .workspace-theme .text-violet-800,
+html.dark .landing-theme .text-violet-800 {
+    color: #c4b5fd;
+}
+
+html.dark .workspace-theme .text-rose-800,
+html.dark .landing-theme .text-rose-800 {
+    color: #fda4af;
+}
+
+html.dark .workspace-theme [class*="border-slate-"],
+html.dark .landing-theme [class*="border-slate-"] {
+    border-color: #334155;
+}
+
+html.dark .workspace-theme [class*="border-gray-"] {
+    border-color: #475569;
+}
+
+html.dark .workspace-theme [class*="border-emerald-100"],
+html.dark .landing-theme [class*="border-emerald-100"],
+html.dark .workspace-theme [class*="border-emerald-200"],
+html.dark .landing-theme [class*="border-emerald-200"] {
+    border-color: #225c4b;
+}
+
+html.dark .workspace-theme [class*="border-amber-"],
+html.dark .landing-theme [class*="border-amber-"] {
+    border-color: #714b1e;
+}
+
+html.dark .workspace-theme [class*="border-sky-"],
+html.dark .landing-theme [class*="border-sky-"] {
+    border-color: #1e4b66;
+}
+
+html.dark .workspace-theme [class*="border-violet-"],
+html.dark .landing-theme [class*="border-violet-"] {
+    border-color: #4c3470;
+}
+
+html.dark .workspace-theme input:not([type="checkbox"]):not([type="radio"]),
+html.dark .workspace-theme select,
+html.dark .workspace-theme textarea {
+    border-color: #475569;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+html.dark .workspace-theme input::placeholder,
+html.dark .workspace-theme textarea::placeholder {
+    color: #94a3b8;
+}
+
+html.dark .workspace-theme [class~="hover:bg-slate-50"]:hover,
+html.dark .landing-theme [class~="hover:bg-slate-50"]:hover,
+html.dark .workspace-theme [class~="hover:bg-slate-100"]:hover,
+html.dark .landing-theme [class~="hover:bg-slate-100"]:hover {
+    background-color: #1e293b;
+}
+
+html.dark .workspace-theme [class~="hover:bg-white"]:hover,
+html.dark .landing-theme [class~="hover:bg-white"]:hover {
+    background-color: #1e293b;
+}
+
+html.dark .workspace-theme [class~="bg-white/10"],
+html.dark .landing-theme [class~="bg-white/10"] {
+    background-color: rgb(255 255 255 / 0.1);
+}
