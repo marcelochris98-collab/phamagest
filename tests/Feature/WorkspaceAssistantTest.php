@@ -76,7 +76,9 @@ class WorkspaceAssistantTest extends TestCase
         $company->update(['subscription_status' => 'trial', 'trial_ends_at' => now()->addDay()]);
 
         $this->get(route('entreprise.subscription.status'))->assertOk()
-            ->assertSee('aria-controls="workspace-assistant"', false);
+            ->assertSee('aria-controls="workspace-assistant"', false)
+            ->assertSee('aria-describedby="workspace-assistant-launcher-help"', false)
+            ->assertSee('data-position-key="phamagest-assistant-position:'.$company->id.':', false);
 
         $company->update(['trial_ends_at' => now()->subDay()]);
         $this->get(route('entreprise.subscription.status'))->assertOk()

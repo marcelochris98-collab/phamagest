@@ -1,9 +1,16 @@
 <div x-data="workspaceAssistant"
     data-endpoint="{{ route('assistant.messages.store', absolute: false) }}"
-    data-storage-key="phamagest-assistant:{{ $activeEntreprise->id }}:{{ auth()->id() }}">
-    <button type="button" x-ref="launcher" @click="openChat()" aria-haspopup="dialog" aria-controls="workspace-assistant"
+    data-storage-key="phamagest-assistant:{{ $activeEntreprise->id }}:{{ auth()->id() }}"
+    data-position-key="phamagest-assistant-position:{{ $activeEntreprise->id }}:{{ auth()->id() }}"
+    @resize.window="clampLauncher()">
+    <span id="workspace-assistant-launcher-help" class="sr-only">Maintenez le bouton et faites-le glisser pour le déplacer. Utilisez Alt et les flèches du clavier pour le déplacer par étapes.</span>
+    <button type="button" x-ref="launcher" @click="openChat($event)" @pointerdown="startLauncherDrag($event)"
+        @pointermove="moveLauncher($event)" @pointerup="endLauncherDrag($event)" @pointercancel="endLauncherDrag($event)"
+        @keydown="handleLauncherKey($event)" :style="launcherStyle"
+        aria-haspopup="dialog" aria-controls="workspace-assistant" aria-describedby="workspace-assistant-launcher-help"
         aria-label="Ouvrir l’assistant PharmaGest" title="Assistant PharmaGest"
-        class="fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 grid h-14 w-14 place-items-center rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-950/25 transition-colors hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 lg:bottom-6 lg:right-6">
+        class="fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 grid h-14 w-14 touch-none select-none place-items-center rounded-full bg-emerald-700 text-white shadow-lg shadow-emerald-950/25 transition-colors hover:bg-emerald-800 active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 lg:bottom-6 lg:right-6"
+        :class="draggingLauncher ? 'cursor-grabbing' : 'cursor-grab'">
         <x-pharma.action-icon name="assistant" class="h-7 w-7" />
     </button>
 

@@ -4,6 +4,23 @@ export default () => ({
     pendingMessage: '',
     sending: false,
     error: '',
+    launcherPosition: null,
+    launcherDrag: null,
+    draggingLauncher: false,
+    suppressLauncherClick: false,
+
+    get launcherStyle() {
+        if (! this.launcherPosition) {
+            return {};
+        }
+
+        return {
+            left: `${this.launcherPosition.x}px`,
+            top: `${this.launcherPosition.y}px`,
+            right: 'auto',
+            bottom: 'auto',
+        };
+    },
 
     init() {
         try {
@@ -16,9 +33,124 @@ export default () => ({
         } catch {
             this.messages = [];
         }
+
+        try {
+            const savedPosition = JSON.parse(localStorage.getItem(this.$root.dataset.positionKey) ?? 'null');
+            if (Number.isFinite(savedPosition?.x) && Number.isFinite(savedPosition?.y)) {
+                this.launcherPosition = savedPosition;
+                this.clampLauncher();
+            }
+        } catch {
+            this.launcherPosition = null;
+        }
     },
 
-    openChat() {
+    startLauncherDrag(event) {
+        if (event.button !== 0 && event.pointerType !== 'touch') {
+            return;
+        }
+
+        const bounds = this.$refs.launcher.getBoundingClientRect();
+        this.launcherDrag = {
+            pointerId: event.pointerId,
+            pointerX: event.clientX,
+            pointerY: event.clientY,
+            left: bounds.left,
+            top: bounds.top,
+        };
+        this.draggingLauncher = false;
+        this.$refs.launcher.setPointerCapture(event.pointerId);
+    },
+
+    moveLauncher(event) {
+        if (! this.launcherDrag || event.pointerId !== this.launcherDrag.pointerId) {
+            return;
+        }
+
+        const deltaX = event.clientX - this.launcherDrag.pointerX;
+        const deltaY = event.clientY - this.launcherDrag.pointerY;
+        if (! this.draggingLauncher && Math.hypot(deltaX, deltaY) < 5) {
+            return;
+        }
+
+        this.draggingLauncher = true;
+        this.launcherPosition = this.clampPosition(
+            this.launcherDrag.left + deltaX,
+            this.launcherDrag.top + deltaY,
+        );
+    },
+
+    endLauncherDrag(event) {
+        if (! this.launcherDrag || event.pointerId !== this.launcherDrag.pointerId) {
+            return;
+        }
+
+        if (this.draggingLauncher) {
+            this.saveLauncherPosition();
+            this.suppressLauncherClick = true;
+            window.setTimeout(() => {
+                this.suppressLauncherClick = false;
+            }, 0);
+        }
+
+        this.launcherDrag = null;
+        this.draggingLauncher = false;
+    },
+
+    handleLauncherKey(event) {
+        if (! event.altKey || ! ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+            return;
+        }
+
+        event.preventDefault();
+        if (! this.launcherPosition) {
+            const bounds = this.$refs.launcher.getBoundingClientRect();
+            this.launcherPosition = { x: bounds.left, y: bounds.top };
+        }
+
+        const offsets = {
+            ArrowUp: [0, -24],
+            ArrowDown: [0, 24],
+            ArrowLeft: [-24, 0],
+            ArrowRight: [24, 0],
+        };
+        const [deltaX, deltaY] = offsets[event.key];
+        this.launcherPosition = this.clampPosition(
+            this.launcherPosition.x + deltaX,
+            this.launcherPosition.y + deltaY,
+        );
+        this.saveLauncherPosition();
+    },
+
+    clampPosition(x, y) {
+        const launcher = this.$refs.launcher;
+        const margin = 8;
+
+        return {
+            x: Math.min(Math.max(margin, x), window.innerWidth - launcher.offsetWidth - margin),
+            y: Math.min(Math.max(margin, y), window.innerHeight - launcher.offsetHeight - margin),
+        };
+    },
+
+    clampLauncher() {
+        if (this.launcherPosition) {
+            this.launcherPosition = this.clampPosition(this.launcherPosition.x, this.launcherPosition.y);
+        }
+    },
+
+    saveLauncherPosition() {
+        try {
+            localStorage.setItem(this.$root.dataset.positionKey, JSON.stringify(this.launcherPosition));
+        } catch {
+            // The launcher remains movable even when browser storage is unavailable.
+        }
+    },
+
+    openChat(event) {
+        if (this.suppressLauncherClick && event?.detail !== 0) {
+            return;
+        }
+
         this.$refs.dialog.showModal();
         this.scrollToLatest();
     },
