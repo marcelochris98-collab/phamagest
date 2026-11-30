@@ -5,7 +5,7 @@ const main = skeleton && document.querySelector('main');
 const layouts = skeleton ? JSON.parse(skeleton.dataset.layouts) : {};
 
 const showDelay = skeleton ? 170 : 120;
-const previewDuration = 150;
+const previewDuration = 1000;
 let indicatorTimer;
 let navigationTimer;
 
