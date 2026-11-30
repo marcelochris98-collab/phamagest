@@ -66,39 +66,28 @@ html.dark .landing-theme .bg-slate-200 {
 }
 
 html.dark .workspace-theme .bg-emerald-50,
-html.dark .landing-theme .bg-emerald-50,
-html.dark .workspace-theme .bg-emerald-100,
-html.dark .landing-theme .bg-emerald-100 {
+html.dark .workspace-theme .bg-emerald-100 {
     background-color: #12392f;
 }
 
 html.dark .workspace-theme .bg-sky-50,
-html.dark .landing-theme .bg-sky-50,
-html.dark .workspace-theme .bg-sky-100,
-html.dark .landing-theme .bg-sky-100 {
+html.dark .workspace-theme .bg-sky-100 {
     background-color: #122f42;
 }
 
 html.dark .workspace-theme .bg-violet-50,
-html.dark .landing-theme .bg-violet-50,
-html.dark .workspace-theme .bg-violet-100,
-html.dark .landing-theme .bg-violet-100 {
+html.dark .workspace-theme .bg-violet-100 {
     background-color: #30234a;
 }
 
 html.dark .workspace-theme .bg-amber-50,
-html.dark .landing-theme .bg-amber-50,
 html.dark .workspace-theme [class~="bg-amber-50/60"],
-html.dark .landing-theme [class~="bg-amber-50/60"],
-html.dark .workspace-theme .bg-amber-100,
-html.dark .landing-theme .bg-amber-100 {
+html.dark .workspace-theme .bg-amber-100 {
     background-color: #422d13;
 }
 
 html.dark .workspace-theme .bg-rose-50,
-html.dark .landing-theme .bg-rose-50,
-html.dark .workspace-theme .bg-rose-100,
-html.dark .landing-theme .bg-rose-100 {
+html.dark .workspace-theme .bg-rose-100 {
     background-color: #44202a;
 }
 
@@ -236,4 +225,59 @@ html.dark .landing-theme [class~="hover:bg-white"]:hover {
 html.dark .workspace-theme [class~="bg-white/10"],
 html.dark .landing-theme [class~="bg-white/10"] {
     background-color: rgb(255 255 255 / 0.1);
+}
+
+html.dark .landing-theme :is(
+    .bg-emerald-50, .bg-emerald-100, .bg-sky-50, .bg-sky-100, .bg-violet-50, .bg-violet-100,
+    .bg-amber-50, .bg-amber-100, .bg-rose-50, [class~="bg-amber-50/60"]
+) {
+    background-color: #1e293b;
+}
+
+html.dark .landing-theme .bg-emerald-700 {
+    background-color: #29374a;
+}
+
+html.dark .landing-theme :is(a.bg-emerald-700, .landing-cta a):hover {
+    background-color: #36465e;
+}
+
+html.dark .landing-theme :is(.text-emerald-700, [class~="hover:text-emerald-800"]:hover, [class~="hover:text-emerald-900"]:hover) {
+    color: #6ee7b7;
+}
+
+html.dark .landing-theme .text-sky-700 {
+    color: #7dd3fc;
+}
+
+html.dark .landing-theme .text-amber-700 {
+    color: #fcd34d;
+}
+
+html.dark .landing-theme :is([class~="text-amber-900/75"], [class~="text-amber-900/70"], .landing-cta p) {
+    color: #cbd5e1;
+}
+
+html.dark .landing-theme .landing-hero {
+    background-color: transparent;
+}
+
+html.dark .landing-theme .landing-hero-decoration {
+    display: none;
+}
+
+html.dark .landing-theme .landing-hero-preview {
+    box-shadow: 0 28px 90px -32px rgb(0 0 0 / 0.7);
+}
+
+html.dark .landing-theme .landing-cta {
+    border-color: #334155;
+    background-color: #111c2c;
+    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.65);
+}
+
+html.dark .landing-theme .landing-cta a {
+    background-color: #29374a;
+    color: #f1f5f9;
+    --tw-ring-offset-color: #111c2c;
 }

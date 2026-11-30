@@ -13,7 +13,7 @@
 <body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased" x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
     @include('layouts.partials.page-loader')
     <aside
-        class="fixed inset-y-0 left-0 z-40 flex w-72 flex-col bg-slate-950 text-white shadow-xl transition-transform duration-300 lg:translate-x-0"
+        class="fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-white/10 bg-[#060b14] text-white shadow-xl shadow-black/25 transition-transform duration-300 lg:translate-x-0"
         :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
         aria-label="Navigation administration plateforme"
     >

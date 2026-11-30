@@ -15,17 +15,17 @@
 <body class="landing-theme bg-white font-sans antialiased text-slate-900">
     @include('layouts.partials.page-loader')
     <header class="relative z-10 border-b border-slate-200/70 bg-white/90 backdrop-blur">
-        <nav class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8 lg:px-10" aria-label="Navigation principale">
-            <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center gap-3" aria-label="PharmaGest, accueil">
-                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-lg shadow-emerald-900/15">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:gap-5 sm:px-8 lg:px-10" aria-label="Navigation principale">
+            <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center gap-2 sm:gap-3" aria-label="PharmaGest, accueil">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-lg shadow-emerald-900/15 sm:h-11 sm:w-11 sm:rounded-2xl">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
                         <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/>
                     </svg>
                 </span>
-                <span>
+                <span class="max-[380px]:hidden">
                     <span class="block text-base font-bold tracking-tight text-slate-950">PharmaGest</span>
-                    <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Gestion pharmaceutique</span>
+                    <span class="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 sm:block">Gestion pharmaceutique</span>
                 </span>
             </a>
 
@@ -36,7 +36,7 @@
                 <a href="#questions" class="transition hover:text-emerald-800">Questions fréquentes</a>
             </div>
 
-            <div class="flex shrink-0 items-center gap-3">
+            <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                 <button
                     type="button"
                     x-data="themeToggle"
@@ -55,9 +55,9 @@
                     </svg>
                 </button>
                 <a href="{{ route('login') }}" class="hidden rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 sm:inline-flex">Se connecter</a>
-                <a href="{{ route('register') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2">
+                <a href="{{ route('register') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 sm:px-4">
                     Créer mon espace
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <svg class="hidden h-4 w-4 sm:block" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </a>
@@ -66,8 +66,8 @@
     </header>
 
     <main>
-        <section class="relative isolate overflow-hidden bg-emerald-50">
-            <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <section class="landing-hero relative isolate overflow-hidden bg-emerald-50">
+            <div aria-hidden="true" class="landing-hero-decoration pointer-events-none absolute inset-0 overflow-hidden">
                 <div class="absolute -right-40 -top-56 h-[38rem] w-[38rem] rounded-full border border-emerald-900/[0.06]"></div>
                 <div class="absolute -right-20 -top-36 h-[30rem] w-[30rem] rounded-full border border-emerald-900/[0.06]"></div>
                 <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_76%_18%,rgba(16,185,129,0.12),transparent_38%)]"></div>
@@ -113,8 +113,8 @@
                 </div>
 
                 <div class="relative mx-auto w-full max-w-2xl lg:ml-auto">
-                    <div aria-hidden="true" class="absolute -inset-5 rounded-[2rem] bg-emerald-200/40 blur-2xl"></div>
-                    <div class="relative overflow-hidden rounded-[1.6rem] border border-slate-200 bg-white p-3 shadow-[0_28px_90px_-32px_rgba(15,55,42,0.32)] sm:p-4">
+                    <div aria-hidden="true" class="landing-hero-decoration absolute -inset-5 rounded-[2rem] bg-emerald-200/40 blur-2xl"></div>
+                    <div class="landing-hero-preview relative overflow-hidden rounded-[1.6rem] border border-slate-200 bg-white p-3 shadow-[0_28px_90px_-32px_rgba(15,55,42,0.32)] sm:p-4">
                         <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-2 pb-4 sm:px-3">
                             <div class="flex items-center gap-3">
                                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white">
@@ -447,19 +447,14 @@
             </div>
         </section>
 
-        <section class="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-            <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-emerald-700 px-6 py-8 text-white shadow-2xl shadow-emerald-900/15 sm:px-10 sm:py-10 lg:px-12">
-                <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-                    <div class="max-w-2xl">
-                        <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-emerald-50">UN MOIS POUR PRENDRE VOS REPÈRES</span>
-                        <h2 class="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">Prêt à mieux voir l’ensemble de votre activité ?</h2>
-                        <p class="mt-3 text-sm leading-6 text-emerald-50/90 sm:text-base">Créez l’espace de votre entreprise et découvrez les outils PharmaGest à votre rythme.</p>
-                    </div>
-                    <a href="{{ route('register') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-emerald-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-700">
-                        Créer mon espace
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-                </div>
+        <section class="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10" aria-labelledby="landing-cta-title">
+            <div class="landing-cta mx-auto max-w-5xl rounded-[2rem] border border-transparent bg-emerald-700 px-6 py-10 text-center text-white shadow-xl shadow-emerald-900/15 sm:px-10 sm:py-14">
+                <h2 id="landing-cta-title" class="mx-auto max-w-2xl text-2xl font-bold tracking-tight sm:text-4xl">Prêt à mieux voir l’ensemble de votre activité ?</h2>
+                <p class="mx-auto mt-4 max-w-xl text-base font-medium leading-relaxed text-slate-100">Créez l’espace de votre entreprise et découvrez les outils PharmaGest à votre rythme.</p>
+                <a href="{{ route('register') }}" class="mt-7 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-emerald-800 shadow-sm transition hover:-translate-y-0.5 hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-emerald-700">
+                    Créer mon espace
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
             </div>
         </section>
 
