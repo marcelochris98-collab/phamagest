@@ -86,6 +86,9 @@
 
     @include('layouts.partials.workspace-skeleton')
     @include('layouts.partials.mobile-navigation')
+    @if (isset($activeEntreprise) && in_array('entreprise.access', request()->route()->gatherMiddleware(), true))
+        @include('layouts.partials.assistant')
+    @endif
     @stack('scripts')
 </body>
 </html>

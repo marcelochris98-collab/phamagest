@@ -2,8 +2,10 @@ import './bootstrap';
 import './page-loader';
 
 import Alpine from 'alpinejs';
+import workspaceAssistant from './workspace-assistant';
 
 window.Alpine = Alpine;
+Alpine.data('workspaceAssistant', workspaceAssistant);
 
 Alpine.data('themeToggle', () => ({
     dark: document.documentElement.classList.contains('dark'),

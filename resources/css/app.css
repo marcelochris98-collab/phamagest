@@ -6,7 +6,7 @@
     display: none !important;
 }
 
-html:has(.workspace-mobile-menu[open]) {
+html:has(.workspace-mobile-menu[open], .workspace-assistant[open]) {
     overflow: hidden;
 }
 

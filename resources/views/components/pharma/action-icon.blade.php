@@ -29,5 +29,12 @@
             <circle cx="12" cy="12" r="8"/>
             <path d="m6.3 6.3 11.4 11.4"/>
             @break
+        @case('assistant')
+            <path d="M12 6V3m-2 0h4M5 9H3v6h2m14-6h2v6h-2M5 17V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-4 3v-4Z"/>
+            <path d="M9 11v2m6-2v2"/>
+            @break
+        @case('send')
+            <path d="m21 3-7 18-4-7-7-4 18-7ZM10 14 21 3"/>
+            @break
     @endswitch
 </svg>

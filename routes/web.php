@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AssistantMessageController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CommandeController;
 use App\Http\Controllers\DashboardController;
@@ -54,6 +55,10 @@ Route::middleware(['auth', 'entreprise:optional'])->group(function () {
 });
 
 Route::middleware(['auth', 'entreprise', 'entreprise.access'])->group(function () {
+    Route::post('/assistant/messages', AssistantMessageController::class)
+        ->middleware('throttle:15,1')
+        ->name('assistant.messages.store');
+
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->middleware('permission:dashboard.view')
         ->name('dashboard');
