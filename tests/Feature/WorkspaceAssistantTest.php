@@ -70,7 +70,23 @@ class WorkspaceAssistantTest extends TestCase
             ->assertDontSee('Diagnostic fournisseur');
     }
 
-    private function signInToCompany(): void
+    public function test_subscription_page_displays_the_assistant_only_while_access_is_available(): void
+    {
+        $company = $this->signInToCompany();
+        $company->update(['subscription_status' => 'trial', 'trial_ends_at' => now()->addDay()]);
+
+        $this->get(route('entreprise.subscription.status'))->assertOk()
+            ->assertSee('aria-controls="workspace-assistant"', false);
+
+        $company->update(['trial_ends_at' => now()->subDay()]);
+        $this->get(route('entreprise.subscription.status'))->assertOk()
+            ->assertDontSee('aria-controls="workspace-assistant"', false);
+        $this->postJson(route('assistant.messages.store'), ['message' => 'Bonjour'])
+            ->assertRedirect(route('entreprise.subscription.status'));
+        Http::assertNothingSent();
+    }
+
+    private function signInToCompany(): Entreprise
     {
         $company = Entreprise::create([
             'nom' => 'Entreprise test',
@@ -81,5 +97,7 @@ class WorkspaceAssistantTest extends TestCase
         $user = User::factory()->create();
         $user->entreprises()->attach($company);
         $this->actingAs($user);
+
+        return $company;
     }
 }

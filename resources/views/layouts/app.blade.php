@@ -86,9 +86,14 @@
 
     @include('layouts.partials.workspace-skeleton')
     @include('layouts.partials.mobile-navigation')
-    @if (isset($activeEntreprise) && in_array('entreprise.access', request()->route()->gatherMiddleware(), true))
-        @include('layouts.partials.assistant')
-    @endif
+    @isset($activeEntreprise)
+        @if (in_array('entreprise.access', request()->route()->gatherMiddleware(), true)
+            || (request()->routeIs('entreprise.subscription.status')
+                && $activeEntreprise->verification_status === 'approved'
+                && in_array($activeEntreprise->subscription_status, ['trial', 'active'], true)))
+            @include('layouts.partials.assistant')
+        @endif
+    @endisset
     @stack('scripts')
 </body>
 </html>
