@@ -6,18 +6,23 @@
             @can(\App\Support\Permissions::COMMANDES_RECEIVE)
                 <form method="POST" action="{{ route('commandes.receive', $commande) }}" onsubmit="return confirm('Réceptionner cette commande et mettre à jour le stock ?')">
                     @csrf
-                    <x-pharma.button type="submit">Réceptionner (entrée stock)</x-pharma.button>
+                    <x-pharma.button type="submit" icon="check">Réceptionner (entrée stock)</x-pharma.button>
                 </form>
             @endcan
             @can(\App\Support\Permissions::COMMANDES_MANAGE)
-                <x-pharma.button :href="route('commandes.edit', $commande)" variant="secondary">Modifier</x-pharma.button>
+                <x-pharma.row-actions :edit="route('commandes.edit', $commande)" />
                 <form method="POST" action="{{ route('commandes.cancel', $commande) }}" onsubmit="return confirm('Annuler cette commande ?')">
                     @csrf
-                    <x-pharma.button type="submit" variant="danger">Annuler</x-pharma.button>
+                    <x-pharma.button type="submit" variant="danger" icon="cancel">Annuler</x-pharma.button>
                 </form>
             @endcan
         @endif
-        <x-pharma.button :href="route('commandes.index')" variant="ghost">Retour</x-pharma.button>
+        @if ($commande->statut !== \App\Enums\CommandeStatut::Livree)
+            @can(\App\Support\Permissions::COMMANDES_MANAGE)
+                <x-pharma.row-actions :destroy="route('commandes.destroy', $commande)" confirmation="Supprimer cette commande ?" />
+            @endcan
+        @endif
+        <x-pharma.button :href="route('commandes.index')" variant="ghost" icon="back">Retour</x-pharma.button>
     </div>
 
     <x-pharma.card class="p-6 mb-6">
@@ -32,7 +37,7 @@
         </dl>
     </x-pharma.card>
 
-    <x-pharma.card>
+    <x-pharma.card class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead class="bg-slate-50">
                 <tr>

@@ -1,4 +1,4 @@
-@props(['href' => null, 'variant' => 'primary', 'type' => 'button'])
+@props(['href' => null, 'variant' => 'primary', 'type' => 'button', 'icon' => null])
 
 @php
     $classes = match ($variant) {
@@ -12,10 +12,16 @@
 
 @if ($href)
     <a href="{{ $href }}" {{ $attributes->merge(['class' => "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-in-out hover:shadow-md active:scale-[0.98] {$classes}"]) }}>
+        @if ($icon)
+            <x-pharma.action-icon :name="$icon" />
+        @endif
         {{ $slot }}
     </a>
 @else
     <button type="{{ $type }}" {{ $attributes->merge(['class' => "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-in-out hover:shadow-md active:scale-[0.98] {$classes}"]) }}>
+        @if ($icon)
+            <x-pharma.action-icon :name="$icon" />
+        @endif
         {{ $slot }}
     </button>
 @endif

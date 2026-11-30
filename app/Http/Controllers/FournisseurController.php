@@ -6,6 +6,7 @@ use App\Http\Requests\FournisseurRequest;
 use App\Models\Fournisseur;
 use App\Support\Permissions;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class FournisseurController extends Controller
@@ -35,6 +36,15 @@ class FournisseurController extends Controller
         return redirect()->route('fournisseurs.index')->with('success', 'Fournisseur créé avec succès.');
     }
 
+    public function show(Fournisseur $fournisseur): View
+    {
+        $this->authorizePermission(Permissions::FOURNISSEURS_VIEW);
+
+        return view('fournisseurs.show', [
+            'fournisseur' => $fournisseur->loadCount('medicaments', 'commandes'),
+        ]);
+    }
+
     public function edit(Fournisseur $fournisseur): View
     {
         $this->authorizePermission(Permissions::FOURNISSEURS_MANAGE);
@@ -55,11 +65,17 @@ class FournisseurController extends Controller
     {
         $this->authorizePermission(Permissions::FOURNISSEURS_MANAGE);
 
-        if ($fournisseur->medicaments()->exists() || $fournisseur->commandes()->exists()) {
+        $deleted = DB::transaction(function () use ($fournisseur) {
+            $fournisseur = Fournisseur::lockForUpdate()->findOrFail($fournisseur->id);
+
+            return ! $fournisseur->medicaments()->exists()
+                && ! $fournisseur->commandes()->exists()
+                && $fournisseur->delete();
+        });
+
+        if (! $deleted) {
             return back()->with('error', 'Impossible de supprimer : ce fournisseur est lié à des médicaments ou commandes.');
         }
-
-        $fournisseur->delete();
 
         return redirect()->route('fournisseurs.index')->with('success', 'Fournisseur supprimé.');
     }

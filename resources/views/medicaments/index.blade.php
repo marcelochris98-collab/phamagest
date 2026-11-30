@@ -1,8 +1,10 @@
 <x-app-layout>
     <x-slot name="header">Médicaments</x-slot>
+    @php($canManage = auth()->user()->can(\App\Support\Permissions::MEDICAMENTS_MANAGE))
+
     <div class="mb-6 flex justify-end">
         @can(\App\Support\Permissions::MEDICAMENTS_MANAGE)
-            <x-pharma.button :href="route('medicaments.create')">Nouveau médicament</x-pharma.button>
+            <x-pharma.button :href="route('medicaments.create')" icon="add">Nouveau médicament</x-pharma.button>
         @endcan
     </div>
     <x-pharma.card>
@@ -34,9 +36,9 @@
                             <td class="px-4 py-3">{{ $m->seuil_alerte }}</td>
                             <td class="px-4 py-3">{{ $m->date_peremption?->format('d/m/Y') ?? '—' }}</td>
                             <td class="px-4 py-3 text-right">
-                                @can(\App\Support\Permissions::MEDICAMENTS_MANAGE)
-                                    <a href="{{ route('medicaments.edit', $m) }}" class="text-emerald-700 hover:underline">Modifier</a>
-                                @endcan
+                                <x-pharma.row-actions :show="route('medicaments.show', $m)"
+                                    :edit="$canManage ? route('medicaments.edit', $m) : null"
+                                    :destroy="$canManage ? route('medicaments.destroy', $m) : null" confirmation="Supprimer ce médicament ?" />
                             </td>
                         </tr>
                     @endforeach

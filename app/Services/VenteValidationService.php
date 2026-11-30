@@ -42,23 +42,23 @@ class VenteValidationService
 
     public function valider(Vente $vente): array
     {
-        if ($vente->statut !== VenteStatut::Brouillon) {
-            throw new InvalidArgumentException('Seules les ventes en brouillon peuvent être validées.');
-        }
+        return DB::transaction(function () use ($vente) {
+            $vente = Vente::lockForUpdate()->findOrFail($vente->id);
 
-        $vente->load('items.medicament');
+            if ($vente->statut !== VenteStatut::Brouillon) {
+                throw new InvalidArgumentException('Seules les ventes en brouillon peuvent être validées.');
+            }
 
-        if ($vente->items->isEmpty()) {
-            return ['valid' => false, 'errors' => ['Ajoutez au moins un article à la vente.']];
-        }
+            if (! $vente->items()->exists()) {
+                return ['valid' => false, 'errors' => ['Ajoutez au moins un article à la vente.']];
+            }
 
-        $check = $this->validateStock($vente);
+            $check = $this->validateStock($vente);
 
-        if (! $check['valid']) {
-            return $check;
-        }
+            if (! $check['valid']) {
+                return $check;
+            }
 
-        DB::transaction(function () use ($vente) {
             foreach ($vente->items as $item) {
                 $medicament = $item->medicament->fresh();
                 $this->stockService->sortie(
@@ -72,9 +72,8 @@ class VenteValidationService
                 'statut' => VenteStatut::Validee,
                 'date_vente' => now(),
             ]);
-        });
 
-        return ['valid' => true, 'errors' => []];
+            return ['valid' => true, 'errors' => []];
+        });
     }
 }
-

@@ -20,6 +20,13 @@ class StockController extends Controller
         return view('stock.index', compact('medicaments'));
     }
 
+    public function show(Medicament $medicament): View
+    {
+        $this->authorizePermission(Permissions::STOCK_VIEW);
+
+        return view('stock.show', ['medicament' => $medicament->load('fournisseur')]);
+    }
+
     public function alertes(): View
     {
         $this->authorizePermission(Permissions::STOCK_ALERTS);
@@ -47,5 +54,12 @@ class StockController extends Controller
             ->paginate(25);
 
         return view('stock.mouvements', compact('mouvements'));
+    }
+
+    public function showMouvement(MouvementStock $mouvement): View
+    {
+        $this->authorizePermission(Permissions::STOCK_MOVEMENTS);
+
+        return view('stock.mouvement', ['mouvement' => $mouvement->load('medicament')]);
     }
 }

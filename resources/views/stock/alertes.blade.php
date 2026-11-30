@@ -11,7 +11,12 @@
                 @forelse ($stockCritique as $m)
                     <li class="flex items-center justify-between gap-3 rounded-xl bg-amber-50 px-4 py-3 text-sm">
                         <span class="text-slate-800">{{ $m->nom }}</span>
-                        <span class="shrink-0 font-semibold tabular-nums text-amber-800">{{ $m->quantite_stock }} / {{ $m->seuil_alerte }}</span>
+                        <div class="flex shrink-0 items-center gap-2">
+                            <span class="font-semibold tabular-nums text-amber-800">{{ $m->quantite_stock }} / {{ $m->seuil_alerte }}</span>
+                            @can(\App\Support\Permissions::STOCK_VIEW)
+                                <x-pharma.icon-action icon="view" label="Voir le détail du stock" :href="route('stock.show', $m)" />
+                            @endcan
+                        </div>
                     </li>
                 @empty
                     <li class="text-sm text-slate-500">Aucune alerte de rupture.</li>
@@ -25,7 +30,12 @@
                 @forelse ($peremptionProche as $m)
                     <li class="flex items-center justify-between gap-3 rounded-xl bg-rose-50 px-4 py-3 text-sm">
                         <span class="text-slate-800">{{ $m->nom }}</span>
-                        <span class="shrink-0 font-semibold tabular-nums text-rose-800">{{ $m->date_peremption->format('d/m/Y') }}</span>
+                        <div class="flex shrink-0 items-center gap-2">
+                            <span class="font-semibold tabular-nums text-rose-800">{{ $m->date_peremption->format('d/m/Y') }}</span>
+                            @can(\App\Support\Permissions::STOCK_VIEW)
+                                <x-pharma.icon-action icon="view" label="Voir le détail du stock" :href="route('stock.show', $m)" />
+                            @endcan
+                        </div>
                     </li>
                 @empty
                     <li class="text-sm text-slate-500">Aucune péremption proche.</li>

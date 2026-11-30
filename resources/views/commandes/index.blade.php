@@ -1,11 +1,15 @@
 <x-app-layout>
     <x-slot name="header">Commandes fournisseurs</x-slot>
+    @php
+        $canManage = auth()->user()->can(\App\Support\Permissions::COMMANDES_MANAGE);
+    @endphp
+
     <div class="mb-6 flex justify-end">
         @can(\App\Support\Permissions::COMMANDES_MANAGE)
-            <x-pharma.button :href="route('commandes.create')">Nouvelle commande</x-pharma.button>
+            <x-pharma.button :href="route('commandes.create')" icon="add">Nouvelle commande</x-pharma.button>
         @endcan
     </div>
-    <x-pharma.card>
+    <x-pharma.card class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead class="bg-slate-50">
                 <tr>
@@ -27,7 +31,10 @@
                             <x-pharma.badge :color="$color">{{ $c->statut->label() }}</x-pharma.badge>
                         </td>
                         <td class="px-4 py-3 text-right">
-                            <a href="{{ route('commandes.show', $c) }}" class="text-emerald-700 hover:underline">Détail</a>
+                            <x-pharma.row-actions :show="route('commandes.show', $c)"
+                                :edit="$canManage && $c->statut === \App\Enums\CommandeStatut::EnAttente ? route('commandes.edit', $c) : null"
+                                :destroy="$canManage && $c->statut !== \App\Enums\CommandeStatut::Livree ? route('commandes.destroy', $c) : null"
+                                confirmation="Supprimer cette commande ?" />
                         </td>
                     </tr>
                 @endforeach

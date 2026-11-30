@@ -68,6 +68,19 @@ class UserController extends Controller
             ->with('success', "L'employé {$user->name} a été créé avec succès.");
     }
 
+    public function show(User $user): View
+    {
+        $this->ensureUserBelongsToCurrentEntreprise($user);
+        $permissionLabels = Permissions::all();
+
+        return view('admin.users.show', [
+            'user' => $user,
+            'permissions' => $user->getAllPermissions()
+                ->map(fn (Permission $permission) => $permissionLabels[$permission->name] ?? $permission->name)
+                ->sort(SORT_NATURAL | SORT_FLAG_CASE),
+        ]);
+    }
+
     public function edit(User $user): View
     {
         $this->ensureUserBelongsToCurrentEntreprise($user);

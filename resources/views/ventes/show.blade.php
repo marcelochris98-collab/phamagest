@@ -6,23 +6,20 @@
             @can(\App\Support\Permissions::VENTES_VALIDATE)
                 <form method="POST" action="{{ route('ventes.validate', $vente) }}" onsubmit="return confirm('Valider cette vente et déduire le stock ?')">
                     @csrf
-                    <x-pharma.button type="submit">Valider la vente</x-pharma.button>
+                    <x-pharma.button type="submit" icon="check">Valider la vente</x-pharma.button>
                 </form>
             @endcan
             @can(\App\Support\Permissions::VENTES_CREATE)
-                <x-pharma.button :href="route('ventes.edit', $vente)" variant="secondary">Modifier</x-pharma.button>
-                <form method="POST" action="{{ route('ventes.destroy', $vente) }}" onsubmit="return confirm('Supprimer ce brouillon ?')">
-                    @csrf @method('DELETE')
-                    <x-pharma.button type="submit" variant="danger">Supprimer</x-pharma.button>
-                </form>
+                <x-pharma.row-actions :edit="route('ventes.edit', $vente)"
+                    :destroy="route('ventes.destroy', $vente)" confirmation="Supprimer ce brouillon ?" />
             @endcan
         @endif
         @if ($vente->statut === \App\Enums\VenteStatut::Validee)
             @can(\App\Support\Permissions::VENTES_INVOICE)
-                <x-pharma.button :href="route('ventes.invoice', $vente)" data-no-page-loader>Télécharger facture PDF</x-pharma.button>
+                <x-pharma.button :href="route('ventes.invoice', $vente)" icon="download" data-no-page-loader>Télécharger facture PDF</x-pharma.button>
             @endcan
         @endif
-        <x-pharma.button :href="route('ventes.index')" variant="ghost">Retour</x-pharma.button>
+        <x-pharma.button :href="route('ventes.index')" variant="ghost" icon="back">Retour</x-pharma.button>
     </div>
 
     <x-pharma.card class="p-6 mb-6">
@@ -37,7 +34,7 @@
         </dl>
     </x-pharma.card>
 
-    <x-pharma.card>
+    <x-pharma.card class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead class="bg-slate-50">
                 <tr>

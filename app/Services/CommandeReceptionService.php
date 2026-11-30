@@ -15,11 +15,13 @@ class CommandeReceptionService
 
     public function receive(Commande $commande): void
     {
-        if ($commande->statut !== CommandeStatut::EnAttente) {
-            throw new InvalidArgumentException('Seules les commandes en attente peuvent être réceptionnées.');
-        }
-
         DB::transaction(function () use ($commande) {
+            $commande = Commande::lockForUpdate()->findOrFail($commande->id);
+
+            if ($commande->statut !== CommandeStatut::EnAttente) {
+                throw new InvalidArgumentException('Seules les commandes en attente peuvent être réceptionnées.');
+            }
+
             $commande->load('items.medicament');
 
             foreach ($commande->items as $item) {

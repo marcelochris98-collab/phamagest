@@ -91,11 +91,13 @@ class CommandeController extends Controller
     {
         $this->authorizePermission(Permissions::COMMANDES_MANAGE);
 
-        if ($commande->statut !== CommandeStatut::EnAttente) {
-            return back()->with('error', 'Commande non modifiable.');
-        }
+        $updated = DB::transaction(function () use ($request, $commande) {
+            $commande = Commande::lockForUpdate()->findOrFail($commande->id);
 
-        DB::transaction(function () use ($request, $commande) {
+            if ($commande->statut !== CommandeStatut::EnAttente) {
+                return false;
+            }
+
             $commande->update([
                 'fournisseur_id' => $request->validated('fournisseur_id'),
                 'date_commande' => $request->validated('date_commande'),
@@ -107,7 +109,13 @@ class CommandeController extends Controller
             foreach ($request->validated('items') as $item) {
                 $commande->items()->create($item);
             }
+
+            return true;
         });
+
+        if (! $updated) {
+            return back()->with('error', 'Commande non modifiable.');
+        }
 
         return redirect()->route('commandes.show', $commande)->with('success', 'Commande mise à jour.');
     }
@@ -116,11 +124,15 @@ class CommandeController extends Controller
     {
         $this->authorizePermission(Permissions::COMMANDES_MANAGE);
 
-        if ($commande->statut === CommandeStatut::Livree) {
+        $deleted = DB::transaction(function () use ($commande) {
+            $commande = Commande::lockForUpdate()->findOrFail($commande->id);
+
+            return $commande->statut !== CommandeStatut::Livree && $commande->delete();
+        });
+
+        if (! $deleted) {
             return back()->with('error', 'Une commande livrée ne peut pas être supprimée.');
         }
-
-        $commande->delete();
 
         return redirect()->route('commandes.index')->with('success', 'Commande supprimée.');
     }
@@ -143,11 +155,16 @@ class CommandeController extends Controller
     {
         $this->authorizePermission(Permissions::COMMANDES_MANAGE);
 
-        if ($commande->statut !== CommandeStatut::EnAttente) {
+        $cancelled = DB::transaction(function () use ($commande) {
+            $commande = Commande::lockForUpdate()->findOrFail($commande->id);
+
+            return $commande->statut === CommandeStatut::EnAttente
+                && $commande->update(['statut' => CommandeStatut::Annulee]);
+        });
+
+        if (! $cancelled) {
             return back()->with('error', 'Seules les commandes en attente peuvent être annulées.');
         }
-
-        $commande->update(['statut' => CommandeStatut::Annulee]);
 
         return redirect()->route('commandes.show', $commande)->with('success', 'Commande annulée.');
     }

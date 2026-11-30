@@ -2,16 +2,21 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ClientType;
+use App\Enums\MouvementStockType;
 use App\Http\Requests\CommandeRequest;
+use App\Models\Client;
 use App\Models\Commande;
 use App\Models\Entreprise;
 use App\Models\Fournisseur;
 use App\Models\Medicament;
 use App\Models\User;
 use App\Support\CurrentEntreprise;
+use App\Support\Permissions;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
@@ -80,6 +85,14 @@ class TenantDataIsolationTest extends TestCase
 
         $this->setCurrentEntreprise($secondEntreprise);
         $secondFournisseur = Fournisseur::create(['nom' => 'Fournisseur B', 'pays' => 'Cameroun']);
+        $secondClient = Client::create(['nom' => 'Client B', 'type' => ClientType::Pharmacie]);
+        $secondMedicament = Medicament::create(['nom' => 'Médicament B', 'quantite_stock' => 10, 'seuil_alerte' => 2]);
+        $secondMouvement = $secondMedicament->mouvementsStock()->create([
+            'type' => MouvementStockType::Entree,
+            'quantite' => 10,
+            'motif' => 'Réception test',
+            'date' => now(),
+        ]);
 
         $user = User::factory()->create();
         $user->entreprises()->attach($firstEntreprise);
@@ -87,6 +100,34 @@ class TenantDataIsolationTest extends TestCase
         $this->actingAs($user)
             ->get(route('fournisseurs.edit', $secondFournisseur))
             ->assertNotFound();
+
+        $this->get(route('fournisseurs.show', $secondFournisseur))->assertNotFound();
+        $this->get(route('clients.show', $secondClient))->assertNotFound();
+        $this->get(route('medicaments.show', $secondMedicament))->assertNotFound();
+        $this->get(route('stock.show', $secondMedicament))->assertNotFound();
+        $this->get(route('stock.mouvements.show', $secondMouvement))->assertNotFound();
+    }
+
+    public function test_catalog_viewers_can_open_details_without_editing_or_deleting(): void
+    {
+        $entreprise = $this->createEntreprise('Entreprise A', 'entreprise-a');
+        $this->setCurrentEntreprise($entreprise);
+        $medicament = Medicament::create(['nom' => 'Médicament A', 'quantite_stock' => 10, 'seuil_alerte' => 2]);
+        $viewer = User::factory()->create();
+        $viewer->entreprises()->attach($entreprise);
+        app(PermissionRegistrar::class)->setPermissionsTeamId($entreprise->id);
+        $permission = Permission::create(['name' => Permissions::MEDICAMENTS_VIEW, 'guard_name' => 'web']);
+        $viewer->givePermissionTo($permission);
+
+        $this->actingAs($viewer)->get(route('medicaments.index'))
+            ->assertOk()
+            ->assertSee('aria-label="Voir les détails"', false)
+            ->assertDontSee('aria-label="Modifier"', false)
+            ->assertDontSee('aria-label="Supprimer"', false);
+
+        $this->get(route('medicaments.show', $medicament))->assertOk()->assertSee($medicament->nom);
+        $this->get(route('medicaments.edit', $medicament))->assertForbidden();
+        $this->delete(route('medicaments.destroy', $medicament))->assertForbidden();
     }
 
     public function test_company_administrators_only_manage_their_own_users(): void
@@ -111,6 +152,8 @@ class TenantDataIsolationTest extends TestCase
 
         $this->get(route('admin.users.edit', $otherUser))
             ->assertNotFound();
+        $this->get(route('admin.users.show', $otherUser))->assertNotFound();
+        $this->get(route('admin.users.show', $admin))->assertOk()->assertSee($admin->email);
     }
 
     public function test_a_users_role_in_one_company_does_not_apply_to_another(): void

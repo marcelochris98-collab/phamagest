@@ -6,6 +6,7 @@ use App\Http\Requests\ClientRequest;
 use App\Models\Client;
 use App\Support\Permissions;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ClientController extends Controller
@@ -35,6 +36,13 @@ class ClientController extends Controller
         return redirect()->route('clients.index')->with('success', 'Client enregistré.');
     }
 
+    public function show(Client $client): View
+    {
+        $this->authorizePermission(Permissions::CLIENTS_VIEW);
+
+        return view('clients.show', ['client' => $client->loadCount('ventes')]);
+    }
+
     public function edit(Client $client): View
     {
         $this->authorizePermission(Permissions::CLIENTS_MANAGE);
@@ -55,11 +63,15 @@ class ClientController extends Controller
     {
         $this->authorizePermission(Permissions::CLIENTS_MANAGE);
 
-        if ($client->ventes()->exists()) {
+        $deleted = DB::transaction(function () use ($client) {
+            $client = Client::lockForUpdate()->findOrFail($client->id);
+
+            return ! $client->ventes()->exists() && $client->delete();
+        });
+
+        if (! $deleted) {
             return back()->with('error', 'Ce client possède des ventes associées.');
         }
-
-        $client->delete();
 
         return redirect()->route('clients.index')->with('success', 'Client supprimé.');
     }

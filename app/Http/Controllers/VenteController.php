@@ -98,11 +98,13 @@ class VenteController extends Controller
     {
         $this->authorizePermission(Permissions::VENTES_CREATE);
 
-        if ($vente->statut !== VenteStatut::Brouillon) {
-            return back()->with('error', 'Vente non modifiable.');
-        }
+        $updated = DB::transaction(function () use ($request, $vente) {
+            $vente = Vente::lockForUpdate()->findOrFail($vente->id);
 
-        DB::transaction(function () use ($request, $vente) {
+            if ($vente->statut !== VenteStatut::Brouillon) {
+                return false;
+            }
+
             $total = collect($request->validated('items'))->sum(
                 fn ($item) => $item['quantite'] * $item['prix_unitaire']
             );
@@ -117,7 +119,13 @@ class VenteController extends Controller
             foreach ($request->validated('items') as $item) {
                 $vente->items()->create($item);
             }
+
+            return true;
         });
+
+        if (! $updated) {
+            return back()->with('error', 'Vente non modifiable.');
+        }
 
         return redirect()->route('ventes.show', $vente)->with('success', 'Vente mise à jour.');
     }
@@ -126,11 +134,15 @@ class VenteController extends Controller
     {
         $this->authorizePermission(Permissions::VENTES_CREATE);
 
-        if ($vente->statut !== VenteStatut::Brouillon) {
+        $deleted = DB::transaction(function () use ($vente) {
+            $vente = Vente::lockForUpdate()->findOrFail($vente->id);
+
+            return $vente->statut === VenteStatut::Brouillon && $vente->delete();
+        });
+
+        if (! $deleted) {
             return back()->with('error', 'Seules les ventes en brouillon peuvent être supprimées.');
         }
-
-        $vente->delete();
 
         return redirect()->route('ventes.index')->with('success', 'Vente supprimée.');
     }

@@ -5,15 +5,7 @@
         <p class="text-sm text-slate-500 max-w-xl">
             Réservé à l'administrateur : créez les comptes, attribuez un rôle (Admin, Magasinier, Vendeur) et configurez les permissions granulaires.
         </p>
-        <a
-            href="{{ route('admin.users.create') }}"
-            class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 ease-in-out hover:bg-emerald-700 hover:shadow-md active:scale-[0.98]"
-        >
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-            </svg>
-            Nouvel employé
-        </a>
+        <x-pharma.button :href="route('admin.users.create')" icon="add">Nouvel employé</x-pharma.button>
     </div>
 
     <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
@@ -49,30 +41,9 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-right">
-                                <div class="flex items-center justify-end gap-2">
-                                    <a
-                                        href="{{ route('admin.users.edit', $user) }}"
-                                        class="rounded-lg px-3 py-1.5 text-sm font-medium text-emerald-700 transition-all duration-300 hover:bg-emerald-50"
-                                    >
-                                        Modifier
-                                    </a>
-                                    @if ($user->id !== auth()->id())
-                                        <form
-                                            method="POST"
-                                            action="{{ route('admin.users.destroy', $user) }}"
-                                            onsubmit="return confirm('Supprimer cet employé ?');"
-                                        >
-                                            @csrf
-                                            @method('DELETE')
-                                            <button
-                                                type="submit"
-                                                class="rounded-lg px-3 py-1.5 text-sm font-medium text-red-600 transition-all duration-300 hover:bg-red-50"
-                                            >
-                                                Supprimer
-                                            </button>
-                                        </form>
-                                    @endif
-                                </div>
+                                <x-pharma.row-actions :show="route('admin.users.show', $user)" :edit="route('admin.users.edit', $user)"
+                                    :destroy="$user->id !== auth()->id() ? route('admin.users.destroy', $user) : null"
+                                    destroy-label="Retirer l’accès" confirmation="Retirer l’accès de cet employé à l’entreprise ?" />
                             </td>
                         </tr>
                     @empty

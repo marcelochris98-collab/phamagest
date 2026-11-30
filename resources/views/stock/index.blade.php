@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">État du stock</x-slot>
+    @php($canManage = auth()->user()->can(\App\Support\Permissions::MEDICAMENTS_MANAGE))
     <div class="mb-4 flex gap-3">
         @can(\App\Support\Permissions::STOCK_ALERTS)
             <x-pharma.button :href="route('stock.alertes')" variant="secondary">Alertes</x-pharma.button>
@@ -8,7 +9,7 @@
             <x-pharma.button :href="route('stock.mouvements')" variant="ghost">Mouvements</x-pharma.button>
         @endcan
     </div>
-    <x-pharma.card>
+    <x-pharma.card class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead class="bg-slate-50">
                 <tr>
@@ -16,6 +17,7 @@
                     <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Fournisseur</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Stock</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Seuil</th>
+                    <th class="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -31,6 +33,11 @@
                             @endif
                         </td>
                         <td class="px-4 py-3">{{ $m->seuil_alerte }}</td>
+                        <td class="px-4 py-3 text-right">
+                            <x-pharma.row-actions :show="route('stock.show', $m)"
+                                :edit="$canManage ? route('medicaments.edit', $m) : null"
+                                :destroy="$canManage ? route('medicaments.destroy', $m) : null" confirmation="Supprimer ce médicament du catalogue ?" />
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

@@ -1,8 +1,10 @@
 <x-app-layout>
     <x-slot name="header">Fournisseurs</x-slot>
+    @php($canManage = auth()->user()->can(\App\Support\Permissions::FOURNISSEURS_MANAGE))
+
     <div class="mb-6 flex justify-end">
         @can(\App\Support\Permissions::FOURNISSEURS_MANAGE)
-            <x-pharma.button :href="route('fournisseurs.create')">Nouveau fournisseur</x-pharma.button>
+            <x-pharma.button :href="route('fournisseurs.create')" icon="add">Nouveau fournisseur</x-pharma.button>
         @endcan
     </div>
     <x-pharma.card>
@@ -23,9 +25,9 @@
                             <td class="px-6 py-4 text-sm text-slate-600">{{ $f->pays }}</td>
                             <td class="px-6 py-4 text-sm text-slate-600">{{ $f->telephone ?? $f->email ?? '—' }}</td>
                             <td class="px-6 py-4 text-right">
-                                @can(\App\Support\Permissions::FOURNISSEURS_MANAGE)
-                                    <a href="{{ route('fournisseurs.edit', $f) }}" class="text-sm text-emerald-700 hover:underline">Modifier</a>
-                                @endcan
+                                <x-pharma.row-actions :show="route('fournisseurs.show', $f)"
+                                    :edit="$canManage ? route('fournisseurs.edit', $f) : null"
+                                    :destroy="$canManage ? route('fournisseurs.destroy', $f) : null" confirmation="Supprimer ce fournisseur ?" />
                             </td>
                         </tr>
                     @empty

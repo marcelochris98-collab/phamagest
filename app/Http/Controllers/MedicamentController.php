@@ -56,6 +56,13 @@ class MedicamentController extends Controller
         return redirect()->route('medicaments.index')->with('success', 'Médicament ajouté au catalogue.');
     }
 
+    public function show(Medicament $medicament): View
+    {
+        $this->authorizePermission(Permissions::MEDICAMENTS_VIEW);
+
+        return view('medicaments.show', ['medicament' => $medicament->load('fournisseur')]);
+    }
+
     public function edit(Medicament $medicament): View
     {
         $this->authorizePermission(Permissions::MEDICAMENTS_MANAGE);
@@ -79,11 +86,18 @@ class MedicamentController extends Controller
     {
         $this->authorizePermission(Permissions::MEDICAMENTS_MANAGE);
 
-        if ($medicament->commandeItems()->exists() || $medicament->venteItems()->exists()) {
-            return back()->with('error', 'Ce médicament est référencé dans des commandes ou ventes.');
-        }
+        $deleted = DB::transaction(function () use ($medicament) {
+            $medicament = Medicament::lockForUpdate()->findOrFail($medicament->id);
 
-        $medicament->delete();
+            return ! $medicament->commandeItems()->exists()
+                && ! $medicament->venteItems()->exists()
+                && ! $medicament->mouvementsStock()->exists()
+                && $medicament->delete();
+        });
+
+        if (! $deleted) {
+            return back()->with('error', 'Ce médicament est lié à des commandes, des ventes ou des mouvements de stock.');
+        }
 
         return redirect()->route('medicaments.index')->with('success', 'Médicament supprimé.');
     }

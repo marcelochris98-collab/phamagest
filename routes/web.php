@@ -62,9 +62,9 @@ Route::middleware(['auth', 'entreprise', 'entreprise.access'])->group(function (
         ->middleware('permission:kpis.view')
         ->name('kpis.index');
 
-    Route::resource('fournisseurs', FournisseurController::class)->except(['show']);
-    Route::resource('medicaments', MedicamentController::class)->except(['show']);
-    Route::resource('clients', ClientController::class)->except(['show']);
+    Route::resource('fournisseurs', FournisseurController::class);
+    Route::resource('medicaments', MedicamentController::class);
+    Route::resource('clients', ClientController::class);
 
     Route::resource('commandes', CommandeController::class);
     Route::post('commandes/{commande}/reception', [CommandeController::class, 'receive'])->name('commandes.receive');
@@ -73,6 +73,8 @@ Route::middleware(['auth', 'entreprise', 'entreprise.access'])->group(function (
     Route::get('stock', [StockController::class, 'index'])->name('stock.index');
     Route::get('stock/alertes', [StockController::class, 'alertes'])->name('stock.alertes');
     Route::get('stock/mouvements', [StockController::class, 'mouvements'])->name('stock.mouvements');
+    Route::get('stock/mouvements/{mouvement}', [StockController::class, 'showMouvement'])->name('stock.mouvements.show');
+    Route::get('stock/{medicament}', [StockController::class, 'show'])->name('stock.show');
 
     Route::resource('ventes', VenteController::class);
     Route::post('ventes/{vente}/valider', [VenteController::class, 'validateVente'])->name('ventes.validate');

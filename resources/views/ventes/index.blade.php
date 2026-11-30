@@ -1,11 +1,15 @@
 <x-app-layout>
     <x-slot name="header">Ventes</x-slot>
+    @php
+        $canCreate = auth()->user()->can(\App\Support\Permissions::VENTES_CREATE);
+    @endphp
+
     <div class="mb-6 flex justify-end">
         @can(\App\Support\Permissions::VENTES_CREATE)
-            <x-pharma.button :href="route('ventes.create')">Nouvelle vente</x-pharma.button>
+            <x-pharma.button :href="route('ventes.create')" icon="add">Nouvelle vente</x-pharma.button>
         @endcan
     </div>
-    <x-pharma.card>
+    <x-pharma.card class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead class="bg-slate-50">
                 <tr>
@@ -29,7 +33,17 @@
                             <x-pharma.badge :color="$vc">{{ $v->statut->label() }}</x-pharma.badge>
                         </td>
                         <td class="px-4 py-3 text-right">
-                            <a href="{{ route('ventes.show', $v) }}" class="text-emerald-700 hover:underline">Détail</a>
+                            @php($canEdit = $canCreate && $v->statut === \App\Enums\VenteStatut::Brouillon)
+                            <x-pharma.row-actions :show="route('ventes.show', $v)"
+                                :edit="$canEdit ? route('ventes.edit', $v) : null"
+                                :destroy="$canEdit ? route('ventes.destroy', $v) : null" confirmation="Supprimer ce brouillon ?">
+                                @if ($v->statut === \App\Enums\VenteStatut::Validee)
+                                    @can(\App\Support\Permissions::VENTES_INVOICE)
+                                        <x-pharma.icon-action icon="download" label="Télécharger la facture PDF"
+                                            :href="route('ventes.invoice', $v)" data-no-page-loader />
+                                    @endcan
+                                @endif
+                            </x-pharma.row-actions>
                         </td>
                     </tr>
                 @endforeach
