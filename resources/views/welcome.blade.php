@@ -389,12 +389,44 @@
                     <p class="mt-4 text-base leading-7 text-slate-600">Chaque entreprise commence par un mois d’essai. Les capacités et options dépendent du forfait choisi.</p>
                 </div>
 
-                <div class="mt-12 grid gap-5 lg:grid-cols-3">
-                    @forelse ($plans as $plan)
-                        <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-950/[0.05] sm:p-7">
+                @php
+                    $displayPlans = $plans->sortBy(fn ($plan) => match ($plan->slug) {
+                        'essentiel' => 0,
+                        'entreprise' => 1,
+                        default => 2,
+                    });
+                    $planCount = $displayPlans->count();
+                    $hasFeaturedPlan = $displayPlans->contains('slug', 'entreprise');
+                @endphp
+                <div @class([
+                    'mx-auto mt-12 grid gap-5 lg:gap-6',
+                    'max-w-xl' => $planCount <= 1,
+                    'max-w-4xl lg:grid-cols-2' => $planCount === 2,
+                    'lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.12fr)_minmax(0,0.94fr)]' => $planCount === 3 && $hasFeaturedPlan,
+                    'lg:grid-cols-3' => $planCount > 3 || ($planCount === 3 && ! $hasFeaturedPlan),
+                ])>
+                    @forelse ($displayPlans as $plan)
+                        <article @class([
+                            'flex min-w-0 flex-col rounded-2xl border p-6 transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-950/[0.05] sm:p-7',
+                            'landing-plan-featured border-emerald-200 bg-emerald-50' => $plan->slug === 'entreprise',
+                            'border-slate-200 bg-white' => $plan->slug !== 'entreprise',
+                            'lg:mt-14' => $planCount === 3 && $hasFeaturedPlan && $plan->slug === 'essentiel',
+                            'lg:mt-7' => $planCount === 3 && $hasFeaturedPlan && $plan->slug === 'croissance',
+                            match ($plan->slug) {
+                                'croissance' => 'shadow-md',
+                                'entreprise' => 'shadow-lg',
+                                default => 'shadow-sm',
+                            },
+                        ])>
                             <div>
-                                <span class="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">Forfait {{ $loop->iteration }}</span>
-                                <h3 class="mt-4 text-xl font-semibold text-slate-950">{{ $plan->name }}</h3>
+                                <h3 @class([
+                                    'break-words font-semibold tracking-tight text-slate-950',
+                                    match ($plan->slug) {
+                                        'croissance' => 'text-2xl',
+                                        'entreprise' => 'text-3xl',
+                                        default => 'text-xl',
+                                    },
+                                ])>{{ $plan->name }}</h3>
                                 <p class="mt-2 text-sm leading-6 text-slate-600">
                                     @switch($plan->slug)
                                         @case('essentiel') Les outils essentiels pour organiser vos opérations et votre équipe. @break
@@ -439,7 +471,7 @@
                             </a>
                         </article>
                     @empty
-                        <p class="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600 lg:col-span-3">Les forfaits seront bientôt disponibles.</p>
+                        <p class="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">Les forfaits seront bientôt disponibles.</p>
                     @endforelse
                 </div>
 

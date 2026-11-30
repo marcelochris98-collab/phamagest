@@ -269,6 +269,10 @@ html.dark .landing-theme .landing-hero-preview {
     box-shadow: 0 28px 90px -32px rgb(0 0 0 / 0.7);
 }
 
+html.dark .landing-theme .landing-plan-featured {
+    background-color: #0e2924;
+}
+
 html.dark .landing-theme .landing-cta {
     border-color: #334155;
     background-color: #111c2c;
