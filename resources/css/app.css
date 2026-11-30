@@ -131,6 +131,15 @@ td.workspace-skeleton-cell[data-column="actions"] .workspace-placeholder {
     background: #fff;
     padding: 0.25rem 0.875rem;
     box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+    transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+@media (hover: hover) {
+    .data-view-grid > table > tbody > tr:not([data-view-empty]):hover {
+        transform: translateY(-2px);
+        border-color: #34d399;
+        box-shadow: 0 8px 18px rgb(15 23 42 / 0.1);
+    }
 }
 
 .data-view-grid > table > tbody.divide-y > :not([hidden]) ~ :not([hidden]) {
@@ -188,6 +197,13 @@ html.dark .workspace-theme .data-view-grid > table > tbody > tr:not([data-view-e
     background-color: #111c2c;
 }
 
+@media (hover: hover) {
+    html.dark .workspace-theme .data-view-grid > table > tbody > tr:not([data-view-empty]):hover {
+        border-color: #10b981;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 0.35);
+    }
+}
+
 html.dark .workspace-theme .data-view-grid > table > tbody > tr:not([data-view-empty]) > td {
     border-color: #334155;
 }
@@ -212,6 +228,14 @@ html.dark .workspace-theme .data-view-grid > table > tbody > tr:not([data-view-e
     .page-loader-bar {
         width: 100%;
         animation: none;
+    }
+
+    .data-view-grid > table > tbody > tr:not([data-view-empty]) {
+        transition: none;
+    }
+
+    .data-view-grid > table > tbody > tr:not([data-view-empty]):hover {
+        transform: none;
     }
 }
 
@@ -248,6 +272,8 @@ html.dark .landing-theme [class~="bg-white/70"] {
 
 html.dark .workspace-theme .bg-slate-50,
 html.dark .landing-theme .bg-slate-50,
+html.dark .workspace-theme [class~="bg-slate-50/50"],
+html.dark .landing-theme [class~="bg-slate-50/50"],
 html.dark .workspace-theme [class~="bg-slate-50/70"],
 html.dark .landing-theme [class~="bg-slate-50/70"],
 html.dark .workspace-theme [class~="bg-slate-50/80"],
