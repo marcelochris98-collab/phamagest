@@ -17,4 +17,20 @@ Alpine.data('themeToggle', () => ({
     },
 }));
 
+Alpine.data('tableView', () => ({
+    mode: 'list',
+
+    init() {
+        const savedMode = localStorage.getItem('phamagest-table-view');
+        if (savedMode === 'grid' || savedMode === 'list') {
+            this.mode = savedMode;
+        }
+    },
+
+    setMode(mode) {
+        this.mode = mode;
+        localStorage.setItem('phamagest-table-view', mode);
+    },
+}));
+
 Alpine.start();

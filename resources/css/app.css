@@ -99,6 +99,101 @@ td.workspace-skeleton-cell[data-column="actions"] .workspace-placeholder {
     border-radius: 0.75rem;
 }
 
+.data-view-grid {
+    overflow: visible;
+}
+
+.data-view-grid > table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+}
+
+.data-view-grid > table > thead {
+    display: none;
+}
+
+.data-view-grid > table > tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem;
+}
+
+.data-view-grid > table > tbody > tr:not([data-view-empty]) {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-top-width: 1px;
+    border-radius: 0.875rem;
+    background: #fff;
+    padding: 0.25rem 0.875rem;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+}
+
+.data-view-grid > table > tbody.divide-y > :not([hidden]) ~ :not([hidden]) {
+    border-top-width: 1px;
+}
+
+.data-view-grid > table > tbody > tr:not([data-view-empty]) > td {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 0.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 0.625rem 0 !important;
+    text-align: left !important;
+}
+
+.data-view-grid > table > tbody > tr:not([data-view-empty]) > td::before {
+    content: attr(data-label);
+    color: #64748b;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.data-view-grid > table > tbody > tr:not([data-view-empty]) > td:last-child {
+    border-bottom: 0;
+}
+
+.data-view-grid > table > tbody > tr[data-view-empty] {
+    grid-column: 1 / -1;
+    display: block;
+}
+
+.data-view-grid > table > tbody > tr[data-view-empty] > td {
+    display: block;
+    border: 0;
+    text-align: center !important;
+}
+
+@media (min-width: 640px) {
+    .data-view-grid > table > tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .data-view-grid > table > tbody {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+html.dark .workspace-theme .data-view-grid > table > tbody > tr:not([data-view-empty]) {
+    border-color: #334155;
+    background-color: #111c2c;
+}
+
+html.dark .workspace-theme .data-view-grid > table > tbody > tr:not([data-view-empty]) > td {
+    border-color: #334155;
+}
+
+html.dark .workspace-theme .data-view-grid > table > tbody > tr:not([data-view-empty]) > td::before {
+    color: #94a3b8;
+}
+
 @media (min-width: 1024px) {
     .workspace-skeleton[data-layout="table"] {
         padding-block: 1rem;

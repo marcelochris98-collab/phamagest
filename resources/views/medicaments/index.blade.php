@@ -21,20 +21,20 @@
             <tbody class="divide-y divide-slate-100">
                 @foreach ($medicaments as $m)
                     <tr class="hover:bg-slate-50/80">
-                        <td class="px-4 py-3">
+                        <td data-label="Nom / DCI" class="px-4 py-3">
                             <p class="font-medium">{{ $m->nom }}</p>
                             <p class="text-xs text-slate-500">{{ $m->dci }} · {{ $m->forme }} {{ $m->dosage }}</p>
                         </td>
-                        <td class="px-4 py-3">
+                        <td data-label="Stock" class="px-4 py-3">
                             @if ($m->stock_critique)
                                 <x-pharma.badge color="amber" class="animate-pulse-soft">{{ $m->quantite_stock }}</x-pharma.badge>
                             @else
                                 {{ $m->quantite_stock }}
                             @endif
                         </td>
-                        <td class="px-4 py-3">{{ $m->seuil_alerte }}</td>
-                        <td class="px-4 py-3">{{ $m->date_peremption?->format('d/m/Y') ?? '—' }}</td>
-                        <td class="px-4 py-3 text-right">
+                        <td data-label="Seuil" class="px-4 py-3">{{ $m->seuil_alerte }}</td>
+                        <td data-label="Péremption" class="px-4 py-3">{{ $m->date_peremption?->format('d/m/Y') ?? '—' }}</td>
+                        <td data-label="Actions" class="px-4 py-3 text-right">
                             <x-pharma.row-actions :show="route('medicaments.show', $m)"
                                 :edit="$canManage ? route('medicaments.edit', $m) : null"
                                 :destroy="$canManage ? route('medicaments.destroy', $m) : null" confirmation="Supprimer ce médicament ?" />

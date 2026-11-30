@@ -20,17 +20,17 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($clients as $c)
                     <tr class="hover:bg-slate-50/80">
-                        <td class="px-6 py-4 font-medium">{{ $c->nom }}</td>
-                        <td class="px-6 py-4"><x-pharma.badge color="blue">{{ $c->type->label() }}</x-pharma.badge></td>
-                        <td class="px-6 py-4">{{ $c->telephone ?? '—' }}</td>
-                        <td class="px-6 py-4 text-right">
+                        <td data-label="Nom" class="px-6 py-4 font-medium">{{ $c->nom }}</td>
+                        <td data-label="Type" class="px-6 py-4"><x-pharma.badge color="blue">{{ $c->type->label() }}</x-pharma.badge></td>
+                        <td data-label="Téléphone" class="px-6 py-4">{{ $c->telephone ?? '—' }}</td>
+                        <td data-label="Actions" class="px-6 py-4 text-right">
                             <x-pharma.row-actions :show="route('clients.show', $c)"
                                 :edit="$canManage ? route('clients.edit', $c) : null"
                                 :destroy="$canManage ? route('clients.destroy', $c) : null" confirmation="Supprimer ce client ?" />
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="px-6 py-12 text-center text-slate-500">Aucun client.</td></tr>
+                    <tr data-view-empty><td colspan="4" class="px-6 py-12 text-center text-slate-500">Aucun client.</td></tr>
                 @endforelse
             </tbody>
         </table>

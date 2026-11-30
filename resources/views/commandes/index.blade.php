@@ -23,14 +23,14 @@
             <tbody class="divide-y divide-slate-100">
                 @foreach ($commandes as $c)
                     <tr class="hover:bg-slate-50/80">
-                        <td class="px-4 py-3">#{{ $c->id }}</td>
-                        <td class="px-4 py-3 font-medium">{{ $c->fournisseur->nom }}</td>
-                        <td class="px-4 py-3">{{ $c->date_commande->format('d/m/Y') }}</td>
-                        <td class="px-4 py-3">
+                        <td data-label="#" class="px-4 py-3">#{{ $c->id }}</td>
+                        <td data-label="Fournisseur" class="px-4 py-3 font-medium">{{ $c->fournisseur->nom }}</td>
+                        <td data-label="Date" class="px-4 py-3">{{ $c->date_commande->format('d/m/Y') }}</td>
+                        <td data-label="Statut" class="px-4 py-3">
                             @php $color = match($c->statut->value) { 'livree' => 'emerald', 'annulee' => 'red', default => 'amber' }; @endphp
                             <x-pharma.badge :color="$color">{{ $c->statut->label() }}</x-pharma.badge>
                         </td>
-                        <td class="px-4 py-3 text-right">
+                        <td data-label="Actions" class="px-4 py-3 text-right">
                             <x-pharma.row-actions :show="route('commandes.show', $c)"
                                 :edit="$canManage && $c->statut === \App\Enums\CommandeStatut::EnAttente ? route('commandes.edit', $c) : null"
                                 :destroy="$canManage && $c->statut !== \App\Enums\CommandeStatut::Livree ? route('commandes.destroy', $c) : null"

@@ -23,17 +23,17 @@
             <tbody class="divide-y divide-slate-100">
                 @foreach ($medicaments as $m)
                     <tr class="hover:bg-slate-50/80">
-                        <td class="px-4 py-3 font-medium">{{ $m->nom }}</td>
-                        <td class="px-4 py-3 text-slate-600">{{ $m->fournisseur?->nom ?? '—' }}</td>
-                        <td class="px-4 py-3">
+                        <td data-label="Médicament" class="px-4 py-3 font-medium">{{ $m->nom }}</td>
+                        <td data-label="Fournisseur" class="px-4 py-3 text-slate-600">{{ $m->fournisseur?->nom ?? '—' }}</td>
+                        <td data-label="Stock" class="px-4 py-3">
                             @if ($m->stock_critique)
                                 <x-pharma.badge color="amber">{{ $m->quantite_stock }}</x-pharma.badge>
                             @else
                                 {{ $m->quantite_stock }}
                             @endif
                         </td>
-                        <td class="px-4 py-3">{{ $m->seuil_alerte }}</td>
-                        <td class="px-4 py-3 text-right">
+                        <td data-label="Seuil" class="px-4 py-3">{{ $m->seuil_alerte }}</td>
+                        <td data-label="Actions" class="px-4 py-3 text-right">
                             <x-pharma.row-actions :show="route('stock.show', $m)"
                                 :edit="$canManage ? route('medicaments.edit', $m) : null"
                                 :destroy="$canManage ? route('medicaments.destroy', $m) : null" confirmation="Supprimer ce médicament du catalogue ?" />

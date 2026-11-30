@@ -46,7 +46,12 @@ class WorkspaceRecordActionsTest extends TestCase
             'date_commande' => now(),
         ]);
         $commande->items()->create($item);
-        $this->get(route('commandes.index'))->assertOk()->assertSee('aria-label="Supprimer"', false);
+        $this->get(route('commandes.index'))
+            ->assertOk()
+            ->assertSee('aria-label="Supprimer"', false)
+            ->assertSee('aria-label="Afficher en grille"', false)
+            ->assertSee('aria-label="Afficher en liste"', false)
+            ->assertSee('data-label="Fournisseur"', false);
         $this->post(route('commandes.receive', $commande))->assertRedirect(route('commandes.show', $commande));
         $this->delete(route('commandes.destroy', $commande))->assertSessionHas('error');
         $this->assertSame(CommandeStatut::Livree, $commande->fresh()->statut);
