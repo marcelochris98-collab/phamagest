@@ -189,14 +189,9 @@ html.dark .workspace-theme .bg-violet-100 {
 
 html.dark .workspace-theme .bg-amber-50,
 html.dark .workspace-theme [class~="bg-amber-50/60"],
+html.dark .workspace-theme [class~="bg-amber-50/70"],
 html.dark .workspace-theme .bg-amber-100 {
     background-color: #422d13;
-}
-
-@media (width < 1024px) {
-    html.dark .workspace-theme .dashboard-stock-warning {
-        background-color: #422d13;
-    }
 }
 
 html.dark .workspace-theme .bg-rose-50,
@@ -265,6 +260,11 @@ html.dark .landing-theme .text-amber-900,
 html.dark .workspace-theme .text-amber-950,
 html.dark .landing-theme .text-amber-950 {
     color: #fcd34d;
+}
+
+html.dark .workspace-theme [class~="text-amber-900/70"],
+html.dark .workspace-theme [class~="text-amber-900/75"] {
+    color: rgb(252 211 77 / 0.72);
 }
 
 html.dark .workspace-theme .text-blue-800,
