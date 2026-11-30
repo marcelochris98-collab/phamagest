@@ -84,6 +84,7 @@
         </div>
     </div>
 
+    @include('layouts.partials.workspace-skeleton')
     @include('layouts.partials.mobile-navigation')
     @stack('scripts')
 </body>
