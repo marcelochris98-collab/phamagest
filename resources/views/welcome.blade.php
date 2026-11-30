@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-pt-24 sm:scroll-pt-28">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,22 +14,22 @@
 </head>
 <body class="landing-theme bg-white font-sans antialiased text-slate-900">
     @include('layouts.partials.page-loader')
-    <header class="relative z-10 border-b border-slate-200/70 bg-white/90 backdrop-blur">
-        <nav class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:gap-5 sm:px-8 lg:px-10" aria-label="Navigation principale">
-            <a href="{{ route('home') }}" class="inline-flex shrink-0 items-center gap-2 sm:gap-3" aria-label="PharmaGest, accueil">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-lg shadow-emerald-900/15 sm:h-11 sm:w-11 sm:rounded-2xl">
+    <header class="landing-header fixed inset-x-3 top-3 z-30 mx-auto max-w-6xl rounded-2xl border border-slate-200/70 bg-white/90 shadow-xl shadow-slate-950/20 backdrop-blur-md sm:inset-x-6 sm:top-4">
+        <nav class="flex items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-5 xl:px-6" aria-label="Navigation principale">
+            <a href="{{ route('home') }}" class="inline-flex min-w-0 items-center gap-2 sm:gap-3" aria-label="PharmaGest, accueil">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-lg shadow-emerald-900/15 sm:h-11 sm:w-11 sm:rounded-2xl">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
                         <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/>
                     </svg>
                 </span>
-                <span class="max-[380px]:hidden">
-                    <span class="block text-base font-bold tracking-tight text-slate-950">PharmaGest</span>
-                    <span class="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 sm:block">Gestion pharmaceutique</span>
+                <span class="min-w-0 max-[380px]:hidden">
+                    <span class="block truncate text-sm font-bold tracking-tight text-slate-950 sm:text-base">PharmaGest</span>
+                    <span class="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 xl:block">Gestion pharmaceutique</span>
                 </span>
             </a>
 
-            <div class="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex">
+            <div class="hidden items-center gap-4 text-sm font-medium text-slate-600 lg:flex xl:gap-6">
                 <a href="#fonctionnalites" class="transition hover:text-emerald-800">Fonctionnalités</a>
                 <a href="#organisation" class="transition hover:text-emerald-800">Pour votre équipe</a>
                 <a href="#forfaits" class="transition hover:text-emerald-800">Forfaits</a>
@@ -55,7 +55,7 @@
                     </svg>
                 </button>
                 <a href="{{ route('login') }}" class="hidden rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 sm:inline-flex">Se connecter</a>
-                <a href="{{ route('register') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 sm:px-4">
+                <a href="{{ route('register') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-2.5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 sm:px-4">
                     Créer mon espace
                     <svg class="hidden h-4 w-4 sm:block" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -66,7 +66,7 @@
     </header>
 
     <main>
-        <section class="landing-hero relative isolate overflow-hidden bg-emerald-50">
+        <section class="landing-hero relative isolate overflow-hidden bg-emerald-50 pt-20 sm:pt-24">
             <div aria-hidden="true" class="landing-hero-decoration pointer-events-none absolute inset-0 overflow-hidden">
                 <div class="absolute -right-40 -top-56 h-[38rem] w-[38rem] rounded-full border border-emerald-900/[0.06]"></div>
                 <div class="absolute -right-20 -top-36 h-[30rem] w-[30rem] rounded-full border border-emerald-900/[0.06]"></div>
@@ -249,7 +249,7 @@
             </div>
         </section>
 
-        <section id="fonctionnalites" class="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+        <section id="fonctionnalites" class="px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
             <div class="mx-auto max-w-7xl">
                 <div class="mx-auto max-w-2xl text-center">
                     <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Une gestion qui suit le terrain</span>
@@ -315,7 +315,7 @@
             </div>
         </section>
 
-        <section id="organisation" class="scroll-mt-20 overflow-hidden bg-slate-950 px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10">
+        <section id="organisation" class="overflow-hidden bg-slate-950 px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-10">
             <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
                 <div class="max-w-xl">
                     <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">Une équipe, un espace organisé</span>
@@ -381,7 +381,7 @@
             </div>
         </section>
 
-        <section id="forfaits" class="scroll-mt-20 border-y border-slate-100 bg-slate-50/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+        <section id="forfaits" class="border-y border-slate-100 bg-slate-50/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
             <div class="mx-auto max-w-7xl">
                 <div class="mx-auto max-w-2xl text-center">
                     <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Des offres selon votre activité</span>
@@ -490,7 +490,7 @@
             </div>
         </section>
 
-        <section id="questions" class="scroll-mt-20 border-t border-slate-100 bg-slate-50/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
+        <section id="questions" class="border-t border-slate-100 bg-slate-50/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
             <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr]">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">Questions fréquentes</span>

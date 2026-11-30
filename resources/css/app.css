@@ -257,6 +257,10 @@ html.dark .landing-theme :is([class~="text-amber-900/75"], [class~="text-amber-9
     color: #cbd5e1;
 }
 
+html.dark .landing-theme .landing-header {
+    background-color: rgb(17 28 44 / 0.9);
+}
+
 html.dark .landing-theme .landing-hero {
     background-color: transparent;
 }
