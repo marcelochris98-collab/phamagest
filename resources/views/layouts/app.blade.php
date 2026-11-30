@@ -13,7 +13,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="workspace-theme font-sans antialiased bg-slate-50 text-slate-900" x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false">
+<body class="workspace-theme font-sans antialiased bg-slate-50 text-slate-900">
     @include('layouts.partials.page-loader')
     <div class="min-h-screen flex">
         @include('layouts.partials.sidebar')
@@ -21,7 +21,7 @@
         <div class="flex-1 flex flex-col min-w-0 lg:pl-72">
             @include('layouts.partials.topbar')
 
-            <main class="flex-1 p-6 lg:p-8">
+            <main class="flex-1 px-4 pt-5 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 lg:p-8">
                 @include('layouts.partials.flash')
 
                 @isset($activeEntreprise)
@@ -51,7 +51,7 @@
                 @endisset
 
                 @isset($header)
-                    <div class="mb-8">
+                    <div class="mb-5 lg:mb-8">
                         <h1 class="text-2xl font-semibold tracking-tight text-slate-900">{{ $header }}</h1>
                         @isset($subheader)
                             <p class="mt-1 text-sm text-slate-500">{{ $subheader }}</p>
@@ -64,6 +64,7 @@
         </div>
     </div>
 
+    @include('layouts.partials.mobile-navigation')
     @stack('scripts')
 </body>
 </html>

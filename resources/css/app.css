@@ -6,6 +6,22 @@
     display: none !important;
 }
 
+html:has(.workspace-mobile-menu[open]) {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .workspace-mobile-menu[open] {
+        animation: mobile-menu-enter 180ms ease-out;
+    }
+}
+
+@keyframes mobile-menu-enter {
+    from {
+        transform: translateY(100%);
+    }
+}
+
 @layer base {
     body {
         font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
@@ -65,12 +81,14 @@ html.dark .landing-theme .bg-slate-200 {
 }
 
 html.dark .workspace-theme .bg-emerald-50,
-html.dark .workspace-theme .bg-emerald-100 {
+html.dark .workspace-theme .bg-emerald-100,
+html.dark .workspace-theme [class~="hover:bg-emerald-50"]:hover {
     background-color: #12392f;
 }
 
 html.dark .workspace-theme .bg-sky-50,
-html.dark .workspace-theme .bg-sky-100 {
+html.dark .workspace-theme .bg-sky-100,
+html.dark .workspace-theme .bg-blue-100 {
     background-color: #122f42;
 }
 
@@ -85,6 +103,12 @@ html.dark .workspace-theme .bg-amber-100 {
     background-color: #422d13;
 }
 
+@media (width < 1024px) {
+    html.dark .workspace-theme .dashboard-stock-warning {
+        background-color: #422d13;
+    }
+}
+
 html.dark .workspace-theme .bg-rose-50,
 html.dark .workspace-theme .bg-rose-100 {
     background-color: #44202a;
@@ -96,6 +120,8 @@ html.dark .landing-theme .bg-indigo-50 {
 }
 
 html.dark .workspace-theme .bg-red-50,
+html.dark .workspace-theme .bg-red-100,
+html.dark .workspace-theme [class~="hover:bg-red-50"]:hover,
 html.dark .landing-theme .bg-red-50 {
     background-color: #44202a;
 }
@@ -134,6 +160,7 @@ html.dark .workspace-theme .text-gray-500 {
     color: #cbd5e1;
 }
 
+html.dark .workspace-theme .text-emerald-700,
 html.dark .workspace-theme .text-emerald-800,
 html.dark .landing-theme .text-emerald-800,
 html.dark .workspace-theme .text-emerald-900,
@@ -150,6 +177,7 @@ html.dark .landing-theme .text-amber-950 {
     color: #fcd34d;
 }
 
+html.dark .workspace-theme .text-blue-800,
 html.dark .workspace-theme .text-sky-800,
 html.dark .landing-theme .text-sky-800 {
     color: #7dd3fc;
@@ -160,12 +188,16 @@ html.dark .landing-theme .text-violet-800 {
     color: #c4b5fd;
 }
 
+html.dark .workspace-theme .text-red-600,
+html.dark .workspace-theme .text-red-800,
+html.dark .workspace-theme [class~="hover:text-red-600"]:hover,
 html.dark .workspace-theme .text-rose-800,
 html.dark .landing-theme .text-rose-800 {
     color: #fda4af;
 }
 
 html.dark .workspace-theme [class*="border-slate-"],
+html.dark .workspace-theme .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
 html.dark .landing-theme [class*="border-slate-"] {
     border-color: #334155;
 }
@@ -210,6 +242,9 @@ html.dark .workspace-theme textarea::placeholder {
 }
 
 html.dark .workspace-theme [class~="hover:bg-slate-50"]:hover,
+html.dark .workspace-theme [class~="hover:bg-slate-50/70"]:hover,
+html.dark .workspace-theme [class~="hover:bg-slate-50/80"]:hover,
+html.dark .workspace-theme [class~="hover:bg-slate-200"]:hover,
 html.dark .landing-theme [class~="hover:bg-slate-50"]:hover,
 html.dark .workspace-theme [class~="hover:bg-slate-100"]:hover,
 html.dark .landing-theme [class~="hover:bg-slate-100"]:hover {

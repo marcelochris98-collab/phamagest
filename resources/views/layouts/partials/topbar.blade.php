@@ -1,13 +1,10 @@
 <header class="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur-sm lg:px-8">
-    <button
-        type="button"
-        @click="sidebarOpen = true"
-        class="rounded-xl p-2 text-slate-500 transition-all duration-300 hover:bg-slate-100 hover:text-slate-800 lg:hidden"
-    >
-        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-    </button>
+    <div class="flex min-w-0 items-center gap-2 lg:hidden">
+        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-800" aria-hidden="true">
+            @include('layouts.partials.icons.pill')
+        </span>
+        <span class="truncate text-sm font-bold text-slate-900">{{ config('app.name', 'PharmaGest') }}</span>
+    </div>
 
     <div class="hidden lg:block">
         <p class="text-sm text-slate-500">Bienvenue,</p>
@@ -34,36 +31,18 @@
         </button>
 
         @if (auth()->user()->isPlatformAdmin())
-            <a href="{{ route('platform.dashboard') }}" class="rounded-xl px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50">
+            <a href="{{ route('platform.dashboard') }}" class="hidden rounded-xl px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 lg:inline-flex">
                 Plateforme
             </a>
         @endif
 
         @isset($activeEntreprise)
             @if ($availableEntreprises->count() > 1)
-                <form method="POST" action="{{ route('entreprise.active') }}" class="flex items-center gap-2">
-                    @csrf
-                    <label for="active_entreprise_id" class="sr-only">Espace entreprise</label>
-                    <select
-                        id="active_entreprise_id"
-                        name="entreprise_id"
-                        class="max-w-48 rounded-xl border-slate-300 py-2 text-sm text-slate-700 shadow-sm focus:border-emerald-500 focus:ring-emerald-500"
-                    >
-                        @foreach ($availableEntreprises as $entreprise)
-                            <option value="{{ $entreprise->id }}" @selected($activeEntreprise->id === $entreprise->id)>
-                                {{ $entreprise->nom }}
-                            </option>
-                        @endforeach
-                    </select>
-                    <button
-                        type="submit"
-                        class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
-                    >
-                        Changer
-                    </button>
-                </form>
+                <div class="hidden lg:block">
+                    @include('layouts.partials.entreprise-switcher', ['selectId' => 'active_entreprise_id'])
+                </div>
             @else
-                <span class="hidden text-sm font-medium text-slate-600 sm:inline">{{ $activeEntreprise->nom }}</span>
+                <span class="hidden text-sm font-medium text-slate-600 lg:inline">{{ $activeEntreprise->nom }}</span>
             @endif
         @endif
 
@@ -73,7 +52,7 @@
         >
             Profil
         </a>
-        <form method="POST" action="{{ route('logout') }}">
+        <form method="POST" action="{{ route('logout') }}" class="hidden lg:block">
             @csrf
             <button
                 type="submit"

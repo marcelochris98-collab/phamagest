@@ -1,6 +1,5 @@
 <aside
-    class="fixed inset-y-0 left-0 z-40 w-72 transform border-r border-white/10 bg-[#060b14] shadow-xl shadow-black/25 transition-transform duration-300 ease-in-out lg:translate-x-0"
-    :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+    class="fixed inset-y-0 left-0 z-40 hidden w-72 border-r border-white/10 bg-[#060b14] shadow-xl shadow-black/25 lg:block"
 >
     <div class="flex h-full flex-col">
         <div class="flex h-16 items-center gap-3 border-b border-white/10 px-6">
@@ -51,11 +50,3 @@
         </div>
     </div>
 </aside>
-
-<div
-    x-show="sidebarOpen"
-    x-transition.opacity
-    @click="sidebarOpen = false"
-    class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
-    style="display: none;"
-></div>

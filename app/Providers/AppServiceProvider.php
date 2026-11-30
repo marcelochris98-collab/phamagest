@@ -15,7 +15,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        View::composer('layouts.partials.sidebar', function ($view) {
+        View::composer('layouts.app', function ($view) {
             $user = auth()->user();
 
             $navItems = collect(config('navigation', []))->filter(function (array $item) use ($user) {
