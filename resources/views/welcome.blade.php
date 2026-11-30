@@ -447,7 +447,7 @@
             </div>
         </section>
 
-        <section class="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10" aria-labelledby="landing-cta-title">
+        <section class="px-5 py-16 sm:px-8 sm:py-20 lg:px-10" aria-labelledby="landing-cta-title">
             <div class="landing-cta mx-auto max-w-5xl rounded-[2rem] border border-transparent bg-emerald-700 px-6 py-10 text-center text-white shadow-xl shadow-emerald-900/15 sm:px-10 sm:py-14">
                 <h2 id="landing-cta-title" class="mx-auto max-w-2xl text-2xl font-bold tracking-tight sm:text-4xl">Prêt à mieux voir l’ensemble de votre activité ?</h2>
                 <p class="mx-auto mt-4 max-w-xl text-base font-medium leading-relaxed text-slate-100">Créez l’espace de votre entreprise et découvrez les outils PharmaGest à votre rythme.</p>

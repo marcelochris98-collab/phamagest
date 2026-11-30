@@ -9,9 +9,9 @@
             </h3>
             <ul class="mt-4 space-y-3">
                 @forelse ($stockCritique as $m)
-                    <li class="flex justify-between rounded-xl bg-amber-50/80 px-4 py-3 text-sm">
-                        <span>{{ $m->nom }}</span>
-                        <span class="font-bold text-amber-800">{{ $m->quantite_stock }} / {{ $m->seuil_alerte }}</span>
+                    <li class="flex items-center justify-between gap-3 rounded-xl bg-amber-50 px-4 py-3 text-sm">
+                        <span class="text-slate-800">{{ $m->nom }}</span>
+                        <span class="shrink-0 font-semibold tabular-nums text-amber-800">{{ $m->quantite_stock }} / {{ $m->seuil_alerte }}</span>
                     </li>
                 @empty
                     <li class="text-sm text-slate-500">Aucune alerte de rupture.</li>
@@ -20,12 +20,12 @@
         </x-pharma.card>
 
         <x-pharma.card class="p-6">
-            <h3 class="font-semibold text-red-800">Péremption sous 3 mois</h3>
+            <h3 class="font-semibold text-rose-800">Péremption sous 3 mois</h3>
             <ul class="mt-4 space-y-3">
                 @forelse ($peremptionProche as $m)
-                    <li class="flex justify-between rounded-xl bg-red-50/50 px-4 py-3 text-sm">
-                        <span>{{ $m->nom }}</span>
-                        <span class="font-medium text-red-700">{{ $m->date_peremption->format('d/m/Y') }}</span>
+                    <li class="flex items-center justify-between gap-3 rounded-xl bg-rose-50 px-4 py-3 text-sm">
+                        <span class="text-slate-800">{{ $m->nom }}</span>
+                        <span class="shrink-0 font-semibold tabular-nums text-rose-800">{{ $m->date_peremption->format('d/m/Y') }}</span>
                     </li>
                 @empty
                     <li class="text-sm text-slate-500">Aucune péremption proche.</li>

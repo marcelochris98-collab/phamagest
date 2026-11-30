@@ -28,9 +28,8 @@
 
 html.dark .workspace-theme,
 html.dark .landing-theme {
-    background-color: #0b1220;
+    background-color: var(--page-dark-background);
     color: #e2e8f0;
-    color-scheme: dark;
 }
 
 html.dark .workspace-theme .bg-white,
