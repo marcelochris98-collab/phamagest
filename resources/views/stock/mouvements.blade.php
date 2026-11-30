@@ -1,6 +1,6 @@
-<x-app-layout>
+<x-app-layout :table-page="true">
     <x-slot name="header">Historique des mouvements</x-slot>
-    <x-pharma.card class="overflow-x-auto">
+    <x-pharma.table :paginator="$mouvements">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead class="bg-slate-50">
                 <tr>
@@ -29,6 +29,5 @@
                 @endforeach
             </tbody>
         </table>
-        <div class="px-4 py-3">{{ $mouvements->links() }}</div>
-    </x-pharma.card>
+    </x-pharma.table>
 </x-app-layout>

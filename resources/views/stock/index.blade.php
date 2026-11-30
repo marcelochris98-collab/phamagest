@@ -1,15 +1,15 @@
-<x-app-layout>
+<x-app-layout :table-page="true">
     <x-slot name="header">État du stock</x-slot>
     @php($canManage = auth()->user()->can(\App\Support\Permissions::MEDICAMENTS_MANAGE))
-    <div class="mb-4 flex gap-3">
+    <x-slot name="toolbar">
         @can(\App\Support\Permissions::STOCK_ALERTS)
             <x-pharma.button :href="route('stock.alertes')" variant="secondary">Alertes</x-pharma.button>
         @endcan
         @can(\App\Support\Permissions::STOCK_MOVEMENTS)
             <x-pharma.button :href="route('stock.mouvements')" variant="ghost">Mouvements</x-pharma.button>
         @endcan
-    </div>
-    <x-pharma.card class="overflow-x-auto">
+    </x-slot>
+    <x-pharma.table :paginator="$medicaments">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead class="bg-slate-50">
                 <tr>
@@ -42,6 +42,5 @@
                 @endforeach
             </tbody>
         </table>
-        <div class="px-4 py-3">{{ $medicaments->links() }}</div>
-    </x-pharma.card>
+    </x-pharma.table>
 </x-app-layout>

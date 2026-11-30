@@ -1,13 +1,13 @@
-<x-app-layout>
+<x-app-layout :table-page="true">
     <x-slot name="header">Clients grossistes</x-slot>
     @php($canManage = auth()->user()->can(\App\Support\Permissions::CLIENTS_MANAGE))
 
-    <div class="mb-6 flex justify-end">
+    <x-slot name="toolbar">
         @can(\App\Support\Permissions::CLIENTS_MANAGE)
             <x-pharma.button :href="route('clients.create')" icon="add">Nouveau client</x-pharma.button>
         @endcan
-    </div>
-    <x-pharma.card class="overflow-x-auto">
+    </x-slot>
+    <x-pharma.table :paginator="$clients">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead class="bg-slate-50">
                 <tr>
@@ -34,6 +34,5 @@
                 @endforelse
             </tbody>
         </table>
-        <div class="px-6 py-4">{{ $clients->links() }}</div>
-    </x-pharma.card>
+    </x-pharma.table>
 </x-app-layout>
