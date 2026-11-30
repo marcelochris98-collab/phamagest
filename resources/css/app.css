@@ -100,7 +100,9 @@ td.workspace-skeleton-cell[data-column="actions"] .workspace-placeholder {
 }
 
 .data-view-grid {
-    overflow: visible;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .data-view-grid > table {
