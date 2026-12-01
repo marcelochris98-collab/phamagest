@@ -517,10 +517,6 @@ html.dark .landing-theme .landing-hero-decoration {
     display: none;
 }
 
-html.dark .landing-theme .landing-hero-preview {
-    box-shadow: 0 28px 90px -32px rgb(0 0 0 / 0.7);
-}
-
 html.dark .landing-theme .landing-plan-featured {
     background-color: #0e2924;
 }
@@ -535,4 +531,121 @@ html.dark .landing-theme .landing-cta a {
     background-color: #29374a;
     color: #f1f5f9;
     --tw-ring-offset-color: #111c2c;
+}
+
+.landing-hero-decoration {
+    background:
+        radial-gradient(ellipse at 50% 70%, rgb(167 243 208 / 0.48), transparent 58%),
+        linear-gradient(to bottom, #fff 0%, transparent 33%);
+}
+
+.landing-hero-preview {
+    box-shadow: 0 24px 68px -30px rgb(6 78 59 / 0.42), 0 0 0 0.5rem rgb(255 255 255 / 0.4);
+}
+
+html.dark .landing-theme .landing-hero-preview {
+    box-shadow: 0 24px 64px -32px rgb(0 0 0 / 0.8), 0 0 0 0.5rem rgb(30 41 59 / 0.52);
+}
+
+html.dark .landing-theme .landing-hero-preview .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #334155;
+}
+
+html.dark .landing-theme .landing-modules .bg-indigo-50 {
+    background-color: #1e293b;
+    color: #a5b4fc;
+}
+
+html.dark .landing-theme .landing-modules .bg-rose-50 {
+    color: #fda4af;
+}
+
+.login-visual-photo {
+    background-image: linear-gradient(180deg, rgb(5 25 22 / 0.05) 35%, rgb(5 25 22 / 0.88) 100%), var(--login-photo);
+    background-position: center 43%;
+    background-size: cover;
+}
+
+html.dark .login-theme {
+    background-color: var(--page-dark-background);
+    color: #e2e8f0;
+}
+
+html.dark .login-theme main :is(.text-slate-900, .text-slate-700) {
+    color: #f1f5f9;
+}
+
+html.dark .login-theme main :is(.text-slate-600, .text-slate-500, .text-slate-400) {
+    color: #a8b8cd;
+}
+
+html.dark .login-theme main :is(.text-emerald-700, .text-emerald-800, .hover\:text-emerald-900:hover, .hover\:text-emerald-800:hover, .hover\:text-emerald-700:hover) {
+    color: #6ee7b7;
+}
+
+html.dark .login-theme main :is(.bg-slate-100, input:not([type="checkbox"])) {
+    background-color: #111c2c;
+}
+
+html.dark .login-theme main :is(.bg-white, input[type="checkbox"]) {
+    background-color: #1e293b;
+}
+
+html.dark .login-theme main input[type="checkbox"]:checked {
+    background-color: #047857;
+}
+
+html.dark .login-theme main :is(.border-slate-200, .border-slate-300) {
+    border-color: #334155;
+}
+
+html.dark .login-theme main :is([aria-current="page"], button[type="submit"]) {
+    --tw-ring-color: #334155;
+    --tw-ring-offset-color: var(--page-dark-background);
+}
+
+html.dark .login-theme main button[type="submit"]:focus-visible {
+    --tw-ring-color: #6ee7b7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.landing-theme) {
+        scroll-behavior: smooth;
+    }
+
+    .landing-hero-intro {
+        animation: landing-enter 620ms cubic-bezier(0.2, 0.65, 0.35, 1) both;
+    }
+
+    .landing-hero-intro:nth-child(2) { animation-delay: 70ms; }
+    .landing-hero-intro:nth-child(3) { animation-delay: 140ms; }
+    .landing-hero-intro:nth-child(4) { animation-delay: 190ms; }
+
+    .landing-preview-entry {
+        animation: landing-preview-enter 780ms 150ms cubic-bezier(0.2, 0.65, 0.35, 1) both;
+    }
+
+    [data-landing-reveal].is-revealed {
+        animation: landing-enter 520ms var(--landing-reveal-delay, 0ms) cubic-bezier(0.2, 0.65, 0.35, 1) both;
+    }
+
+    .landing-modules > :nth-child(2n) {
+        --landing-reveal-delay: 60ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-theme :is(a, article, details span) {
+        transition: none;
+    }
+}
+
+@keyframes landing-enter {
+    from { opacity: 0; translate: 0 1rem; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes landing-preview-enter {
+    from { opacity: 0; translate: 0 1.5rem; scale: 0.98; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
 }

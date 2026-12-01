@@ -1,5 +1,6 @@
 import './bootstrap';
 import './page-loader';
+import './landing';
 
 import Alpine from 'alpinejs';
 import workspaceAssistant from './workspace-assistant';

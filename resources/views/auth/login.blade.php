@@ -1,8 +1,15 @@
 <x-guest-layout>
+    <x-slot:visual>
+        <div class="login-visual-photo absolute inset-0" style="--login-photo: url('{{ asset('images/pharmagest-connexion.webp') }}')" aria-hidden="true"></div>
+        <div class="relative max-w-2xl px-10 pb-14 text-white xl:px-16 xl:pb-20">
+            <p class="text-sm font-semibold text-emerald-200">L’espace de votre pharmacie</p>
+            <p class="mt-3 max-w-lg text-4xl font-semibold leading-tight tracking-tight xl:text-5xl">Vos stocks, vos ventes et votre équipe au même endroit.</p>
+        </div>
+    </x-slot:visual>
+
     <div class="mb-6 text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">Votre espace professionnel</p>
-        <h1 class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">Connexion</h1>
-        <p class="mt-2 text-sm leading-6 text-slate-500">Heureux de vous retrouver. Connectez-vous pour accéder à votre entreprise.</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Connexion</h1>
+        <p class="mt-2 text-sm leading-6 text-slate-500">Accédez à l’espace de votre entreprise.</p>
     </div>
 
     <nav class="mb-7 grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-1" aria-label="Accès à PharmaGest">
@@ -34,7 +41,7 @@
                     <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
                     <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <x-text-input id="email" class="block w-full rounded-xl border-slate-200 py-3 pl-10 pr-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-emerald-600 focus:ring-emerald-600" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="nom@entreprise.cm" />
+                <x-text-input id="email" class="block w-full rounded-xl border-slate-200 py-3 pl-10 pr-3 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-emerald-600 focus:ring-emerald-600" type="email" name="email" :value="old('email')" required autocomplete="username" placeholder="nom@entreprise.cm" />
             </div>
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
@@ -51,7 +58,7 @@
                     <rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/>
                     <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>
-                <x-text-input id="password" class="block w-full rounded-xl border-slate-200 py-3 pl-10 pr-12 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-emerald-600 focus:ring-emerald-600" x-bind:type="visible ? 'text' : 'password'" name="password" required autocomplete="current-password" placeholder="Votre mot de passe" />
+                <x-text-input id="password" class="block w-full rounded-xl border-slate-200 py-3 pl-10 pr-12 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-emerald-600 focus:ring-emerald-600" type="password" x-bind:type="visible ? 'text' : 'password'" name="password" required autocomplete="current-password" placeholder="Votre mot de passe" />
                 <button type="button" class="absolute inset-y-0 right-0 inline-flex items-center px-3.5 text-slate-400 transition hover:text-emerald-700" @click="visible = !visible" :aria-label="visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
                     <svg x-show="!visible" class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>

@@ -15,11 +15,11 @@ class ExampleTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertSeeText('Votre activité pharmaceutique,')
+            ->assertSeeText('De la réception à la vente,')
             ->assertSeeText('Essentiel')
             ->assertSeeText('Croissance')
             ->assertSeeText('Entreprise')
-            ->assertSeeText('Tarif sur demande')
+            ->assertSeeText('Tarif à venir')
             ->assertSee(route('register'))
             ->assertSee(route('login'));
     }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ isset($visual) ? 'fr' : str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,9 +13,14 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white font-sans antialiased text-slate-900">
+<body @class(["bg-white font-sans antialiased text-slate-900", "login-theme" => isset($visual)])>
     @include('layouts.partials.page-loader')
-    <div class="min-h-screen lg:grid lg:grid-cols-2">
+    <div @class(['min-h-screen lg:grid', 'lg:grid-cols-2' => ! isset($visual), 'lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]' => isset($visual)])>
+        @isset($visual)
+            <aside class="login-visual relative hidden min-h-screen overflow-hidden bg-emerald-950 lg:order-2 lg:flex lg:items-end">
+                {{ $visual }}
+            </aside>
+        @else
         <aside class="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-950 px-10 py-8 text-white lg:flex lg:flex-col xl:px-16">
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
                 <div class="absolute -left-32 -top-36 h-96 w-96 rounded-full border border-emerald-300/10"></div>
@@ -106,17 +111,26 @@
                 </span>
             </footer>
         </aside>
+        @endisset
 
         <main class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 lg:overflow-y-auto lg:px-12">
-            <div class="w-full max-w-xl">
+            <div @class(['w-full', 'max-w-xl' => ! isset($visual), 'max-w-md' => isset($visual)])>
                 <div class="mb-8 flex flex-col items-center lg:mb-9">
+                    @isset($visual)
+                    <a href="{{ route('home') }}" class="inline-flex items-center gap-3 rounded-xl font-bold tracking-tight text-slate-900" aria-label="PharmaGest, retourner à l’accueil">
+                    @endisset
                     <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-lg shadow-emerald-900/15">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                             <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/>
                         </svg>
                     </span>
-                    <span class="mt-2 text-xs font-semibold tracking-wide text-slate-500 lg:sr-only">PharmaGest</span>
+                    @isset($visual)
+                        <span>PharmaGest</span>
+                    </a>
+                    @else
+                        <span class="mt-2 text-xs font-semibold tracking-wide text-slate-500 lg:sr-only">PharmaGest</span>
+                    @endisset
                 </div>
 
                 {{ $slot }}
