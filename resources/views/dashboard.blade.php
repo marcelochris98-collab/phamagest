@@ -17,9 +17,9 @@
                 <article class="min-w-0 rounded-2xl border border-emerald-100 bg-white p-3 shadow-sm sm:p-5">
                     <p class="text-sm font-medium text-slate-500 max-lg:flex max-lg:items-center max-lg:gap-2">
                         <span class="shrink-0 text-emerald-800 lg:hidden" aria-hidden="true">@include('layouts.partials.icons.chart')</span>
-                        Chiffre d’affaires du mois
+                        Chiffre d’affaires brut du mois
                     </p>
-                    <p class="mt-3 break-words text-xl font-bold tracking-tight text-emerald-800 sm:text-2xl">{{ number_format($stats['revenueThisMonth'], 0, ',', ' ') }} <span class="text-xs font-semibold sm:text-sm">FCFA</span></p>
+                    <p class="mt-3 break-words text-xl font-bold tracking-tight text-emerald-800 sm:text-2xl">{{ \App\Support\Montant::afficher($stats['revenueThisMonth']) }} <span class="text-xs font-semibold sm:text-sm">FCFA</span></p>
                     <p class="mt-1 text-xs text-slate-500">{{ number_format($stats['salesThisMonth']) }} vente(s) validée(s)</p>
                 </article>
             @endcan

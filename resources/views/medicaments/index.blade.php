@@ -33,7 +33,7 @@
                             @endif
                         </td>
                         <td data-label="Seuil" class="px-4 py-3">{{ $m->seuil_alerte }}</td>
-                        <td data-label="Péremption" class="px-4 py-3">{{ $m->date_peremption?->format('d/m/Y') ?? '—' }}</td>
+                        <td data-label="Péremption" class="px-4 py-3">{{ $m->prochaine_peremption?->format('d/m/Y') ?? '—' }}</td>
                         <td data-label="Actions" class="px-4 py-3 text-right">
                             <x-pharma.row-actions :show="route('medicaments.show', $m)"
                                 :edit="$canManage ? route('medicaments.edit', $m) : null"

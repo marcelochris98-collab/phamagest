@@ -10,6 +10,7 @@ use App\Models\Medicament;
 use App\Services\CommandeReceptionService;
 use App\Support\Permissions;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -23,7 +24,7 @@ class CommandeController extends Controller
     {
         $this->authorizePermission(Permissions::COMMANDES_VIEW);
 
-        $commandes = Commande::with('fournisseur')->withCount('items')
+        $commandes = Commande::with('fournisseur')->withCount('items')->withSum('items as total_recu', 'quantite_recue')
             ->orderByDesc('date_commande')
             ->paginate(15);
 
@@ -66,7 +67,7 @@ class CommandeController extends Controller
     {
         $this->authorizePermission(Permissions::COMMANDES_VIEW);
 
-        $commande->load(['fournisseur', 'items.medicament']);
+        $commande->load(['fournisseur', 'items.medicament', 'items.receptions.lot', 'items.receptions.auteur']);
 
         return view('commandes.show', compact('commande'));
     }
@@ -75,9 +76,9 @@ class CommandeController extends Controller
     {
         $this->authorizePermission(Permissions::COMMANDES_MANAGE);
 
-        if ($commande->statut !== CommandeStatut::EnAttente) {
+        if ($commande->statut !== CommandeStatut::EnAttente || $commande->items()->where('quantite_recue', '>', 0)->exists()) {
             return redirect()->route('commandes.show', $commande)
-                ->with('error', 'Seules les commandes en attente sont modifiables.');
+                ->with('error', 'La commande doit être en attente et sans réception pour être modifiée.');
         }
 
         return view('commandes.edit', [
@@ -94,7 +95,7 @@ class CommandeController extends Controller
         $updated = DB::transaction(function () use ($request, $commande) {
             $commande = Commande::lockForUpdate()->findOrFail($commande->id);
 
-            if ($commande->statut !== CommandeStatut::EnAttente) {
+            if ($commande->statut !== CommandeStatut::EnAttente || $commande->items()->where('quantite_recue', '>', 0)->exists()) {
                 return false;
             }
 
@@ -127,28 +128,39 @@ class CommandeController extends Controller
         $deleted = DB::transaction(function () use ($commande) {
             $commande = Commande::lockForUpdate()->findOrFail($commande->id);
 
-            return $commande->statut !== CommandeStatut::Livree && $commande->delete();
+            return $commande->statut !== CommandeStatut::Livree
+                && ! $commande->items()->where('quantite_recue', '>', 0)->exists()
+                && $commande->delete();
         });
 
         if (! $deleted) {
-            return back()->with('error', 'Une commande livrée ne peut pas être supprimée.');
+            return back()->with('error', 'Une commande qui a déjà été réceptionnée ne peut pas être supprimée.');
         }
 
         return redirect()->route('commandes.index')->with('success', 'Commande supprimée.');
     }
 
-    public function receive(Commande $commande): RedirectResponse
+    public function receive(Request $request, Commande $commande): RedirectResponse
     {
         $this->authorizePermission(Permissions::COMMANDES_RECEIVE);
 
+        $validated = $request->validate([
+            'operation' => ['required', 'uuid'],
+            'receptions' => ['required', 'array', 'max:100'],
+            'receptions.*' => ['required', 'array:quantite,numero,date_peremption'],
+            'receptions.*.quantite' => ['nullable', 'integer', 'min:0', 'max:1000000'],
+            'receptions.*.numero' => ['nullable', 'string', 'max:100'],
+            'receptions.*.date_peremption' => ['nullable', 'date_format:Y-m-d'],
+        ]);
+
         try {
-            $this->receptionService->receive($commande);
+            $this->receptionService->receive($commande, $validated['receptions'], $validated['operation']);
         } catch (\InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
         }
 
         return redirect()->route('commandes.show', $commande)
-            ->with('success', 'Commande réceptionnée. Le stock a été mis à jour.');
+            ->with('success', 'Réception enregistrée. Le stock a été mis à jour.');
     }
 
     public function cancel(Commande $commande): RedirectResponse
@@ -159,11 +171,12 @@ class CommandeController extends Controller
             $commande = Commande::lockForUpdate()->findOrFail($commande->id);
 
             return $commande->statut === CommandeStatut::EnAttente
+                && ! $commande->items()->where('quantite_recue', '>', 0)->exists()
                 && $commande->update(['statut' => CommandeStatut::Annulee]);
         });
 
         if (! $cancelled) {
-            return back()->with('error', 'Seules les commandes en attente peuvent être annulées.');
+            return back()->with('error', 'Seules les commandes en attente sans réception peuvent être annulées.');
         }
 
         return redirect()->route('commandes.show', $commande)->with('success', 'Commande annulée.');

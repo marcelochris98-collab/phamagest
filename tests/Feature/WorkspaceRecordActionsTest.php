@@ -15,6 +15,7 @@ use App\Models\Vente;
 use App\Services\EntrepriseRoleService;
 use App\Support\CurrentEntreprise;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class WorkspaceRecordActionsTest extends TestCase
@@ -37,7 +38,7 @@ class WorkspaceRecordActionsTest extends TestCase
 
         $client = Client::create(['nom' => 'Client test', 'type' => ClientType::Pharmacie]);
         $fournisseur = Fournisseur::create(['nom' => 'Fournisseur test', 'pays' => 'Cameroun']);
-        $medicament = Medicament::create(['nom' => 'Produit test', 'quantite_stock' => 10, 'seuil_alerte' => 2]);
+        $medicament = Medicament::create(['nom' => 'Produit test', 'quantite_stock' => 0, 'seuil_alerte' => 2]);
         $item = ['medicament_id' => $medicament->id, 'quantite' => 3, 'prix_unitaire' => 100];
 
         $commande = Commande::create([
@@ -45,14 +46,17 @@ class WorkspaceRecordActionsTest extends TestCase
             'statut' => CommandeStatut::EnAttente,
             'date_commande' => now(),
         ]);
-        $commande->items()->create($item);
+        $ligne = $commande->items()->create($item);
         $this->get(route('commandes.index'))
             ->assertOk()
             ->assertSee('aria-label="Supprimer"', false)
             ->assertSee('aria-label="Afficher en grille"', false)
             ->assertSee('aria-label="Afficher en liste"', false)
             ->assertSee('data-label="Fournisseur"', false);
-        $this->post(route('commandes.receive', $commande))->assertRedirect(route('commandes.show', $commande));
+        $this->post(route('commandes.receive', $commande), [
+            'operation' => (string) Str::uuid(),
+            'receptions' => [$ligne->id => ['quantite' => 3, 'numero' => 'LOT-TEST', 'date_peremption' => today()->addYear()->toDateString()]],
+        ])->assertRedirect(route('commandes.show', $commande));
         $this->delete(route('commandes.destroy', $commande))->assertSessionHas('error');
         $this->assertSame(CommandeStatut::Livree, $commande->fresh()->statut);
         $this->get(route('commandes.index'))->assertOk()->assertDontSee('aria-label="Supprimer"', false);
@@ -79,7 +83,7 @@ class WorkspaceRecordActionsTest extends TestCase
         $this->delete(route('medicaments.destroy', $medicament))->assertSessionHas('error');
         $this->delete(route('clients.destroy', $client))->assertSessionHas('error');
         $this->delete(route('fournisseurs.destroy', $fournisseur))->assertSessionHas('error');
-        $this->assertSame(10, $medicament->fresh()->quantite_stock);
+        $this->assertSame(0, $medicament->fresh()->quantite_stock);
         $this->assertSame(2, $medicament->mouvementsStock()->count());
     }
 }

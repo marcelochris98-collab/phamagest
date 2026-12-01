@@ -16,7 +16,9 @@
                 @foreach ($mouvements as $mv)
                     <tr class="hover:bg-slate-50/80">
                         <td data-label="Date" class="px-4 py-3">{{ $mv->date->format('d/m/Y H:i') }}</td>
-                        <td data-label="Médicament" class="px-4 py-3 font-medium">{{ $mv->medicament->nom }}</td>
+                        <td data-label="Médicament" class="px-4 py-3 font-medium">{{ $mv->medicament->nom }}
+                            @if ($mv->lot)<p class="text-xs font-normal text-slate-500">Lot {{ $mv->lot->numero }}</p>@endif
+                        </td>
                         <td data-label="Type" class="px-4 py-3">
                             <x-pharma.badge :color="$mv->type->value === 'entree' ? 'emerald' : 'red'">{{ $mv->type->label() }}</x-pharma.badge>
                         </td>

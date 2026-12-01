@@ -20,9 +20,10 @@ class MedicamentRequest extends FormRequest
             'dci' => ['nullable', 'string', 'max:255'],
             'forme' => ['nullable', 'string', 'max:100'],
             'dosage' => ['nullable', 'string', 'max:100'],
-            'quantite_stock' => ['required', 'integer', 'min:0'],
+            'quantite_stock' => ['sometimes', 'integer', 'min:0', 'max:4294967295'],
+            'numero_lot' => ['nullable', 'string', 'max:100'],
             'seuil_alerte' => ['required', 'integer', 'min:0'],
-            'date_peremption' => ['nullable', 'date'],
+            'date_peremption' => ['nullable', 'date_format:Y-m-d'],
             'fournisseur_id' => [
                 'nullable',
                 Rule::exists('fournisseurs', 'id')

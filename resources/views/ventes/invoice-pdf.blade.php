@@ -16,9 +16,17 @@
     </style>
 </head>
 <body>
+    @php
+        $facture = $vente->facture;
+        $entreprise = $facture['entreprise'];
+        $client = $facture['client'];
+    @endphp
     <div class="header">
-        <div class="logo">PharmaGest</div>
-        <div class="meta">Import & revente pharmaceutique B2B — Douala, Cameroun</div>
+        <div class="logo">{{ $entreprise['nom'] }}</div>
+        <div class="meta">{{ $entreprise['adresse'] }} {{ $entreprise['telephone'] }} {{ $entreprise['email'] }}</div>
+        @if ($entreprise['numero_enregistrement'])
+            <div class="meta">Enregistrement {{ $entreprise['numero_enregistrement'] }}</div>
+        @endif
     </div>
 
     <table style="width:100%; margin-bottom:20px;">
@@ -29,41 +37,27 @@
             </td>
             <td style="width:50%; vertical-align:top; text-align:right;">
                 <strong>Client</strong><br>
-                {{ $vente->client->nom }}<br>
-                {{ $vente->client->type->label() }}<br>
-                @if ($vente->client->adresse){{ $vente->client->adresse }}<br>@endif
-                @if ($vente->client->telephone)Tél. {{ $vente->client->telephone }}@endif
+                {{ $client['nom'] }}<br>
+                @if ($client['adresse']){{ $client['adresse'] }}<br>@endif
+                @if ($client['telephone'])Tél. {{ $client['telephone'] }}@endif
             </td>
         </tr>
     </table>
 
     <table>
-        <thead>
-            <tr>
-                <th>Médicament</th>
-                <th>Qté</th>
-                <th>P.U. (FCFA)</th>
-                <th style="text-align:right">Montant</th>
-            </tr>
-        </thead>
+        <thead><tr><th>Médicament</th><th>Qté</th><th>P.U. (FCFA)</th><th style="text-align:right">Montant</th></tr></thead>
         <tbody>
-            @foreach ($vente->items as $item)
+            @foreach ($facture['lignes'] as $item)
                 <tr>
-                    <td>{{ $item->medicament->nom }} @if($item->medicament->dosage)({{ $item->medicament->dosage }})@endif</td>
-                    <td>{{ $item->quantite }}</td>
-                    <td>{{ number_format($item->prix_unitaire, 0, ',', ' ') }}</td>
-                    <td style="text-align:right">{{ number_format($item->quantite * $item->prix_unitaire, 0, ',', ' ') }}</td>
+                    <td>{{ $item['nom'] }} @if ($item['dosage'])({{ $item['dosage'] }})@endif</td>
+                    <td>{{ $item['quantite'] }}</td>
+                    <td>{{ \App\Support\Montant::afficher($item['prix_unitaire']) }}</td>
+                    <td style="text-align:right">{{ \App\Support\Montant::afficher(\App\Support\Montant::total([$item])) }}</td>
                 </tr>
             @endforeach
         </tbody>
     </table>
-
-    <div class="total">TOTAL : {{ number_format($vente->total, 0, ',', ' ') }} FCFA</div>
-
-    <p style="margin-top:24px; font-size:11px;">Vendeur : {{ $vente->user->name }}</p>
-
-    <div class="footer">
-        PharmaGest — Document généré le {{ now()->format('d/m/Y à H:i') }}
-    </div>
+    <div class="total">TOTAL : {{ \App\Support\Montant::afficher($facture['total']) }} FCFA</div>
+    <p style="margin-top:24px; font-size:11px;">Vendeur : {{ $facture['vendeur'] }}</p>
 </body>
 </html>

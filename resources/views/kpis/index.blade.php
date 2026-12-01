@@ -6,7 +6,7 @@
         <div>
             <p class="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-200">Synthèse commerciale</p>
             <p class="mt-1 text-sm text-emerald-100/80">Chiffre d’affaires réalisé ce mois</p>
-            <p class="mt-2 text-3xl font-bold tracking-tight">{{ number_format($stats['ca_mois'], 0, ',', ' ') }} <span class="text-base font-semibold">FCFA</span></p>
+            <p class="mt-2 text-3xl font-bold tracking-tight">{{ \App\Support\Montant::afficher($stats['ca_mois']) }} <span class="text-base font-semibold">FCFA</span></p>
         </div>
         <div class="rounded-xl bg-white/10 px-4 py-3 text-sm">
             <p class="text-emerald-200">Ventes validées ce mois</p>
@@ -80,7 +80,7 @@
                             <p class="truncate font-medium text-slate-800">{{ $vente->client?->nom ?? 'Client supprimé' }}</p>
                             <p class="mt-0.5 text-xs text-slate-500">Vente #{{ $vente->id }} · {{ $vente->date_vente->format('d/m/Y') }}</p>
                         </div>
-                        <span class="shrink-0 font-semibold text-emerald-800">{{ number_format($vente->total, 0, ',', ' ') }} FCFA</span>
+                        <span class="shrink-0 font-semibold text-emerald-800">{{ \App\Support\Montant::afficher($vente->total) }} FCFA</span>
                     </li>
                 @empty
                     <li class="py-8 text-center text-sm text-slate-500">Aucune vente validée.</li>

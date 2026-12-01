@@ -28,12 +28,12 @@
                         <td data-label="Date" class="px-4 py-3">{{ $c->date_commande->format('d/m/Y') }}</td>
                         <td data-label="Statut" class="px-4 py-3">
                             @php $color = match($c->statut->value) { 'livree' => 'emerald', 'annulee' => 'red', default => 'amber' }; @endphp
-                            <x-pharma.badge :color="$color">{{ $c->statut->label() }}</x-pharma.badge>
+                            <x-pharma.badge :color="$color">{{ $c->statut === \App\Enums\CommandeStatut::EnAttente && $c->total_recu ? 'Partiellement réceptionnée' : $c->statut->label() }}</x-pharma.badge>
                         </td>
                         <td data-label="Actions" class="px-4 py-3 text-right">
                             <x-pharma.row-actions :show="route('commandes.show', $c)"
-                                :edit="$canManage && $c->statut === \App\Enums\CommandeStatut::EnAttente ? route('commandes.edit', $c) : null"
-                                :destroy="$canManage && $c->statut !== \App\Enums\CommandeStatut::Livree ? route('commandes.destroy', $c) : null"
+                                :edit="$canManage && $c->statut === \App\Enums\CommandeStatut::EnAttente && ! $c->total_recu ? route('commandes.edit', $c) : null"
+                                :destroy="$canManage && $c->statut !== \App\Enums\CommandeStatut::Livree && ! $c->total_recu ? route('commandes.destroy', $c) : null"
                                 confirmation="Supprimer cette commande ?" />
                         </td>
                     </tr>

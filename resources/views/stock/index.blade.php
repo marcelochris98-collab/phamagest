@@ -15,7 +15,7 @@
                 <tr>
                     <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Médicament</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Fournisseur</th>
-                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Stock</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Stock total / vendable</th>
                     <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-slate-500">Seuil</th>
                     <th class="px-4 py-3 text-right text-xs font-semibold uppercase text-slate-500">Actions</th>
                 </tr>
@@ -25,11 +25,11 @@
                     <tr class="hover:bg-slate-50/80">
                         <td data-label="Médicament" class="px-4 py-3 font-medium">{{ $m->nom }}</td>
                         <td data-label="Fournisseur" class="px-4 py-3 text-slate-600">{{ $m->fournisseur?->nom ?? '—' }}</td>
-                        <td data-label="Stock" class="px-4 py-3">
+                        <td data-label="Total / vendable" class="px-4 py-3">
                             @if ($m->stock_critique)
-                                <x-pharma.badge color="amber">{{ $m->quantite_stock }}</x-pharma.badge>
+                                <x-pharma.badge color="amber">{{ $m->quantite_stock }} / {{ (int) $m->quantite_vendable }}</x-pharma.badge>
                             @else
-                                {{ $m->quantite_stock }}
+                                {{ $m->quantite_stock }} / {{ (int) $m->quantite_vendable }}
                             @endif
                         </td>
                         <td data-label="Seuil" class="px-4 py-3">{{ $m->seuil_alerte }}</td>

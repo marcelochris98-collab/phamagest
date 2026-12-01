@@ -27,7 +27,7 @@
                         <td data-label="#" class="px-4 py-3">#{{ $v->id }}</td>
                         <td data-label="Client" class="px-4 py-3 font-medium">{{ $v->client->nom }}</td>
                         <td data-label="Vendeur" class="px-4 py-3 text-slate-600">{{ $v->user->name }}</td>
-                        <td data-label="Total" class="px-4 py-3">{{ number_format($v->total, 0, ',', ' ') }} F</td>
+                        <td data-label="Total" class="px-4 py-3">{{ \App\Support\Montant::afficher($v->total) }} F</td>
                         <td data-label="Statut" class="px-4 py-3">
                             @php $vc = match($v->statut->value) { 'validee' => 'emerald', 'annulee' => 'red', default => 'slate' }; @endphp
                             <x-pharma.badge :color="$vc">{{ $v->statut->label() }}</x-pharma.badge>

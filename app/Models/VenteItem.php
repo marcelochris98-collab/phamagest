@@ -6,6 +6,7 @@ use App\Models\Concerns\BelongsToEntreprise;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class VenteItem extends Model
 {
@@ -37,6 +38,16 @@ class VenteItem extends Model
     public function vente(): BelongsTo
     {
         return $this->belongsTo(Vente::class);
+    }
+
+    public function retours(): HasMany
+    {
+        return $this->hasMany(VenteRetour::class);
+    }
+
+    public function mouvements(): HasMany
+    {
+        return $this->hasMany(MouvementStock::class);
     }
 
     public function medicament(): BelongsTo

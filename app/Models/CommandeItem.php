@@ -6,6 +6,7 @@ use App\Models\Concerns\BelongsToEntreprise;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class CommandeItem extends Model
 {
@@ -15,6 +16,7 @@ class CommandeItem extends Model
         'commande_id',
         'medicament_id',
         'quantite',
+        'quantite_recue',
         'prix_unitaire',
     ];
 
@@ -22,6 +24,7 @@ class CommandeItem extends Model
     {
         return [
             'quantite' => 'integer',
+            'quantite_recue' => 'integer',
             'prix_unitaire' => 'decimal:2',
         ];
     }
@@ -32,6 +35,11 @@ class CommandeItem extends Model
             'commande_id' => Commande::class,
             'medicament_id' => Medicament::class,
         ];
+    }
+
+    public function receptions(): HasMany
+    {
+        return $this->hasMany(MouvementStock::class)->orderBy('id');
     }
 
     public function commande(): BelongsTo

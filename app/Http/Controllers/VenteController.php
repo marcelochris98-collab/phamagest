@@ -8,6 +8,7 @@ use App\Models\Client;
 use App\Models\Medicament;
 use App\Models\Vente;
 use App\Services\VenteValidationService;
+use App\Support\Montant;
 use App\Support\Permissions;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
@@ -47,9 +48,7 @@ class VenteController extends Controller
         $this->authorizePermission(Permissions::VENTES_CREATE);
 
         $vente = DB::transaction(function () use ($request) {
-            $total = collect($request->validated('items'))->sum(
-                fn ($item) => $item['quantite'] * $item['prix_unitaire']
-            );
+            $total = Montant::total($request->validated('items'));
 
             $vente = Vente::create([
                 'client_id' => $request->validated('client_id'),
@@ -73,7 +72,7 @@ class VenteController extends Controller
     {
         $this->authorizePermission(Permissions::VENTES_VIEW);
 
-        $vente->load(['client', 'user', 'items.medicament']);
+        $vente->load(['client', 'user', 'items.medicament', 'items.retours.lot', 'items.mouvements.lot']);
 
         return view('ventes.show', compact('vente'));
     }
@@ -105,9 +104,7 @@ class VenteController extends Controller
                 return false;
             }
 
-            $total = collect($request->validated('items'))->sum(
-                fn ($item) => $item['quantite'] * $item['prix_unitaire']
-            );
+            $total = Montant::total($request->validated('items'));
 
             $vente->update([
                 'client_id' => $request->validated('client_id'),
@@ -175,7 +172,7 @@ class VenteController extends Controller
             return back()->with('error', 'La facture PDF est disponible uniquement pour les ventes validées.');
         }
 
-        $vente->load(['client', 'user', 'items.medicament']);
+        abort_if($vente->facture === null, 404, 'Facture indisponible pour cette vente.');
 
         $pdf = Pdf::loadView('ventes.invoice-pdf', compact('vente'))
             ->setPaper('a4');

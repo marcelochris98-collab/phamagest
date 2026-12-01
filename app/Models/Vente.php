@@ -19,6 +19,7 @@ class Vente extends Model
         'total',
         'statut',
         'date_vente',
+        'facture',
     ];
 
     protected function casts(): array
@@ -27,6 +28,7 @@ class Vente extends Model
             'statut' => VenteStatut::class,
             'total' => 'decimal:2',
             'date_vente' => 'datetime',
+            'facture' => 'array',
         ];
     }
 
@@ -54,6 +56,6 @@ class Vente extends Model
 
     public function items(): HasMany
     {
-        return $this->hasMany(VenteItem::class);
+        return $this->hasMany(VenteItem::class)->orderBy('vente_items.id');
     }
 }

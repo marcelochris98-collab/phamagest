@@ -8,9 +8,11 @@ use App\Models\Client;
 use App\Models\Commande;
 use App\Models\Medicament;
 use App\Models\MouvementStock;
+use App\Models\StockLot;
 use App\Models\SubscriptionPlan;
 use App\Models\Vente;
 use App\Support\CurrentEntreprise;
+use App\Support\Montant;
 use App\Support\Permissions;
 use Illuminate\View\View;
 
@@ -31,11 +33,9 @@ class DashboardController extends Controller
         }
 
         if ($user->can(Permissions::STOCK_ALERTS)) {
-            $stats['stockAlerts'] = Medicament::whereColumn('quantite_stock', '<=', 'seuil_alerte')->count();
-            $stats['expiringSoon'] = Medicament::whereNotNull('date_peremption')
-                ->whereDate('date_peremption', '>=', now()->toDateString())
-                ->whereDate('date_peremption', '<=', now()->addMonths(3)->toDateString())
-                ->count();
+            $stats['stockAlerts'] = Medicament::enStockCritique()->count();
+            $stats['expiringSoon'] = StockLot::vendable()->whereBetween('date_peremption', [today()->toDateString(), today()->addMonths(3)->toDateString()])
+                ->distinct()->count('medicament_id');
         }
 
         if ($user->can(Permissions::COMMANDES_VIEW)) {
@@ -67,7 +67,7 @@ class DashboardController extends Controller
                     'date' => $vente->date_vente,
                     'title' => 'Vente validée',
                     'description' => $vente->client?->nom ?? 'Client supprimé',
-                    'detail' => number_format($vente->total, 0, ',', ' ').' FCFA',
+                    'detail' => Montant::afficher($vente->total).' FCFA',
                 ]);
             }
         }
@@ -105,11 +105,9 @@ class DashboardController extends Controller
         $stats = [
             'medicaments' => Medicament::count(),
             'stock_total' => Medicament::sum('quantite_stock'),
-            'alertes_stock' => Medicament::whereColumn('quantite_stock', '<=', 'seuil_alerte')->count(),
-            'peremption_proche' => Medicament::whereNotNull('date_peremption')
-                ->whereDate('date_peremption', '>=', now()->toDateString())
-                ->whereDate('date_peremption', '<=', now()->addMonths(3)->toDateString())
-                ->count(),
+            'alertes_stock' => Medicament::enStockCritique()->count(),
+            'peremption_proche' => StockLot::vendable()->whereBetween('date_peremption', [today()->toDateString(), today()->addMonths(3)->toDateString()])
+                ->distinct()->count('medicament_id'),
             'clients' => Client::count(),
             'commandes_en_attente' => Commande::where('statut', CommandeStatut::EnAttente)->count(),
             'ventes_mois' => Vente::where('statut', VenteStatut::Validee)

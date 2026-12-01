@@ -15,7 +15,7 @@ class FournisseurController extends Controller
     {
         $this->authorizePermission(Permissions::FOURNISSEURS_VIEW);
 
-        $fournisseurs = Fournisseur::withCount('medicaments')->orderBy('nom')->paginate(15);
+        $fournisseurs = Fournisseur::withCount('catalogue as medicaments_count')->orderBy('nom')->paginate(15);
 
         return view('fournisseurs.index', compact('fournisseurs'));
     }
@@ -41,7 +41,7 @@ class FournisseurController extends Controller
         $this->authorizePermission(Permissions::FOURNISSEURS_VIEW);
 
         return view('fournisseurs.show', [
-            'fournisseur' => $fournisseur->loadCount('medicaments', 'commandes'),
+            'fournisseur' => $fournisseur->loadCount(['catalogue as medicaments_count', 'commandes']),
         ]);
     }
 
@@ -70,6 +70,7 @@ class FournisseurController extends Controller
 
             return ! $fournisseur->medicaments()->exists()
                 && ! $fournisseur->commandes()->exists()
+                && ! $fournisseur->catalogue()->exists()
                 && $fournisseur->delete();
         });
 

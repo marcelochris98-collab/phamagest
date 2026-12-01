@@ -23,14 +23,14 @@ class CommandeRequest extends FormRequest
             ],
             'date_commande' => ['required', 'date'],
             'date_livraison_prevue' => ['nullable', 'date', 'after_or_equal:date_commande'],
-            'items' => ['required', 'array', 'min:1'],
+            'items' => ['required', 'array', 'min:1', 'max:100'],
             'items.*.medicament_id' => [
                 'required',
                 Rule::exists('medicaments', 'id')
                     ->where('entreprise_id', app(CurrentEntreprise::class)->get()->getKey()),
             ],
-            'items.*.quantite' => ['required', 'integer', 'min:1'],
-            'items.*.prix_unitaire' => ['required', 'numeric', 'min:0'],
+            'items.*.quantite' => ['required', 'integer', 'min:1', 'max:1000000'],
+            'items.*.prix_unitaire' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:9999999999.99'],
         ];
     }
 

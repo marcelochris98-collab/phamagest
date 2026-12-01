@@ -11,15 +11,17 @@ use App\Models\Fournisseur;
 use App\Models\Medicament;
 use App\Models\User;
 use App\Services\EntrepriseRoleService;
+use App\Services\StockService;
 use App\Support\CurrentEntreprise;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 class DemoDataSeeder extends Seeder
 {
-    public function run(): void
+    public function run(StockService $stock): void
     {
         $entreprise = Entreprise::firstOrCreate(
             ['slug' => 'phamagest'],
@@ -44,9 +46,7 @@ class DemoDataSeeder extends Seeder
             'dci' => 'Paracétamol',
             'forme' => 'Comprimé',
             'dosage' => '500 mg',
-            'quantite_stock' => 500,
             'seuil_alerte' => 100,
-            'date_peremption' => now()->addYear(),
             'fournisseur_id' => $fournisseur->id,
         ]);
 
@@ -56,23 +56,28 @@ class DemoDataSeeder extends Seeder
             'dci' => 'Amoxicilline',
             'forme' => 'Gélule',
             'dosage' => '1 g',
-            'quantite_stock' => 45,
             'seuil_alerte' => 50,
-            'date_peremption' => now()->addMonths(2),
             'fournisseur_id' => $fournisseur->id,
         ]);
 
-        Medicament::create([
+        $med3 = Medicament::create([
             'entreprise_id' => $entreprise->id,
             'nom' => 'Ibuprofène 400mg',
             'dci' => 'Ibuprofène',
             'forme' => 'Comprimé',
             'dosage' => '400 mg',
-            'quantite_stock' => 200,
             'seuil_alerte' => 40,
-            'date_peremption' => now()->addMonths(8),
             'fournisseur_id' => $fournisseur->id,
         ]);
+
+        DB::transaction(function () use ($stock, $med1, $med2, $med3, $fournisseur, $entreprise) {
+            foreach ([[$med1, 500, 12], [$med2, 45, 2], [$med3, 200, 8]] as [$product, $quantity, $months]) {
+                $product = $stock->verrouillerProduits([$product->id])[$product->id];
+                $lot = $stock->lot($product, 'DEMO-'.$product->id, today()->addMonths($months)->toDateString());
+                $stock->mouvement($product, $lot, $quantity, 'Stock initial de démonstration');
+                $product->fournisseurs()->attach($fournisseur->id, ['entreprise_id' => $entreprise->id]);
+            }
+        });
 
         Client::create([
             'entreprise_id' => $entreprise->id,

@@ -9,9 +9,12 @@ use App\Http\Controllers\EntrepriseSubscriptionController;
 use App\Http\Controllers\EntrepriseVerificationController;
 use App\Http\Controllers\FournisseurController;
 use App\Http\Controllers\MedicamentController;
+use App\Http\Controllers\MedicamentFournisseurController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StockAjustementController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\VenteController;
+use App\Http\Controllers\VenteRetourController;
 use App\Models\SubscriptionPlan;
 use Illuminate\Support\Facades\Route;
 
@@ -69,6 +72,8 @@ Route::middleware(['auth', 'entreprise', 'entreprise.access'])->group(function (
 
     Route::resource('fournisseurs', FournisseurController::class);
     Route::resource('medicaments', MedicamentController::class);
+    Route::post('medicaments/{medicament}/fournisseurs', [MedicamentFournisseurController::class, 'store'])->name('medicaments.fournisseurs.store');
+    Route::delete('medicaments/{medicament}/fournisseurs/{fournisseur}', [MedicamentFournisseurController::class, 'destroy'])->name('medicaments.fournisseurs.destroy');
     Route::resource('clients', ClientController::class);
 
     Route::resource('commandes', CommandeController::class);
@@ -80,9 +85,11 @@ Route::middleware(['auth', 'entreprise', 'entreprise.access'])->group(function (
     Route::get('stock/mouvements', [StockController::class, 'mouvements'])->name('stock.mouvements');
     Route::get('stock/mouvements/{mouvement}', [StockController::class, 'showMouvement'])->name('stock.mouvements.show');
     Route::get('stock/{medicament}', [StockController::class, 'show'])->name('stock.show');
+    Route::post('stock/{medicament}/ajustements', StockAjustementController::class)->name('stock.ajustements.store');
 
     Route::resource('ventes', VenteController::class);
     Route::post('ventes/{vente}/valider', [VenteController::class, 'validateVente'])->name('ventes.validate');
+    Route::post('ventes/{vente}/retours', VenteRetourController::class)->name('ventes.retours.store');
     Route::get('ventes/{vente}/facture', [VenteController::class, 'invoice'])->name('ventes.invoice');
 
 });

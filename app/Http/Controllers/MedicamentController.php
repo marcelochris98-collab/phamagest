@@ -6,11 +6,13 @@ use App\Http\Requests\MedicamentRequest;
 use App\Models\Entreprise;
 use App\Models\Fournisseur;
 use App\Models\Medicament;
+use App\Services\StockService;
 use App\Services\SubscriptionLimitService;
 use App\Support\CurrentEntreprise;
 use App\Support\Permissions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class MedicamentController extends Controller
@@ -19,7 +21,7 @@ class MedicamentController extends Controller
     {
         $this->authorizePermission(Permissions::MEDICAMENTS_VIEW);
 
-        $medicaments = Medicament::with('fournisseur')
+        $medicaments = Medicament::avecEtatStock()->with('fournisseur')
             ->orderBy('nom')
             ->paginate(15);
 
@@ -33,18 +35,30 @@ class MedicamentController extends Controller
         return view('medicaments.create', ['fournisseurs' => Fournisseur::orderBy('nom')->get()]);
     }
 
-    public function store(MedicamentRequest $request): RedirectResponse
+    public function store(MedicamentRequest $request, StockService $stock): RedirectResponse
     {
         $this->authorizePermission(Permissions::MEDICAMENTS_MANAGE);
 
         $entreprise = app(CurrentEntreprise::class)->get();
-        $created = DB::transaction(function () use ($entreprise, $request) {
+        $created = DB::transaction(function () use ($entreprise, $request, $stock) {
             $lockedEntreprise = Entreprise::query()->lockForUpdate()->findOrFail($entreprise->id);
             if (! app(SubscriptionLimitService::class)->canAddProduct($lockedEntreprise)) {
                 return false;
             }
 
-            Medicament::create($request->validated());
+            $medicament = Medicament::create($request->safe()->except(['quantite_stock', 'numero_lot', 'date_peremption']));
+            $medicament->refresh();
+            $quantite = (int) $request->validated('quantite_stock', 0);
+            if ($quantite > 0) {
+                if (blank($request->validated('numero_lot')) || blank($request->validated('date_peremption'))) {
+                    throw ValidationException::withMessages(['numero_lot' => 'Le lot et la date de péremption sont requis pour enregistrer le stock initial.']);
+                }
+                $lot = $stock->lot($medicament, $request->validated('numero_lot'), $request->validated('date_peremption'));
+                $stock->mouvement($medicament, $lot, $quantite, 'Stock initial');
+            }
+            if ($medicament->fournisseur_id) {
+                $medicament->fournisseurs()->attach($medicament->fournisseur_id, ['entreprise_id' => $entreprise->id]);
+            }
 
             return true;
         });
@@ -60,7 +74,10 @@ class MedicamentController extends Controller
     {
         $this->authorizePermission(Permissions::MEDICAMENTS_VIEW);
 
-        return view('medicaments.show', ['medicament' => $medicament->load('fournisseur')]);
+        return view('medicaments.show', [
+            'medicament' => $medicament->load('fournisseur', 'fournisseurs'),
+            'fournisseurs' => auth()->user()->can(Permissions::MEDICAMENTS_MANAGE) ? Fournisseur::orderBy('nom')->get() : collect(),
+        ]);
     }
 
     public function edit(Medicament $medicament): View
@@ -77,7 +94,16 @@ class MedicamentController extends Controller
     {
         $this->authorizePermission(Permissions::MEDICAMENTS_MANAGE);
 
-        $medicament->update($request->validated());
+        DB::transaction(function () use ($medicament, $request) {
+            $medicament = Medicament::lockForUpdate()->findOrFail($medicament->id);
+            if ($request->has('quantite_stock') && $medicament->quantite_stock !== (int) $request->validated('quantite_stock')) {
+                throw ValidationException::withMessages(['quantite_stock' => 'Enregistrez un ajustement depuis la fiche du stock.']);
+            }
+            $medicament->update($request->safe()->except(['quantite_stock', 'numero_lot', 'date_peremption']));
+            if ($medicament->fournisseur_id && ! $medicament->fournisseurs()->whereKey($medicament->fournisseur_id)->exists()) {
+                $medicament->fournisseurs()->attach($medicament->fournisseur_id, ['entreprise_id' => $medicament->entreprise_id]);
+            }
+        });
 
         return redirect()->route('medicaments.index')->with('success', 'Médicament mis à jour.');
     }
