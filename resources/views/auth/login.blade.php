@@ -1,9 +1,10 @@
 <x-guest-layout>
     <x-slot:visual>
-        <div class="login-visual-photo absolute inset-0" style="--login-photo: url('{{ asset('images/pharmagest-connexion.webp') }}')" aria-hidden="true"></div>
-        <div class="relative max-w-2xl px-10 pb-14 text-white xl:px-16 xl:pb-20">
+        <img src="{{ asset('images/pharmagest-connexion.webp') }}" alt="" class="login-visual-photo object-cover object-[center_38%]">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-emerald-950/95 via-emerald-950/15 to-transparent"></div>
+        <div class="relative z-10 max-w-2xl px-8 pb-12 text-white xl:px-14 xl:pb-16">
             <p class="text-sm font-semibold text-emerald-200">L’espace de votre pharmacie</p>
-            <p class="mt-3 max-w-lg text-4xl font-semibold leading-tight tracking-tight xl:text-5xl">Vos stocks, vos ventes et votre équipe au même endroit.</p>
+            <p class="mt-3 max-w-lg text-3xl font-semibold leading-tight tracking-tight xl:text-5xl">Vos stocks, vos ventes et votre équipe au même endroit.</p>
         </div>
     </x-slot:visual>
 

@@ -15,9 +15,9 @@
 </head>
 <body @class(["bg-white font-sans antialiased text-slate-900", "login-theme" => isset($visual)])>
     @include('layouts.partials.page-loader')
-    <div @class(['min-h-screen lg:grid', 'lg:grid-cols-2' => ! isset($visual), 'lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]' => isset($visual)])>
+    <div class="min-h-screen lg:grid lg:grid-cols-2">
         @isset($visual)
-            <aside class="login-visual relative hidden min-h-screen overflow-hidden bg-emerald-950 lg:order-2 lg:flex lg:items-end">
+            <aside class="login-visual relative hidden min-h-screen overflow-hidden bg-emerald-950 lg:order-1 lg:flex lg:items-end">
                 {{ $visual }}
             </aside>
         @else
@@ -113,7 +113,7 @@
         </aside>
         @endisset
 
-        <main class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 lg:overflow-y-auto lg:px-12">
+        <main @class(['flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 lg:overflow-y-auto lg:px-12', 'lg:order-2' => isset($visual)])>
             <div @class(['w-full', 'max-w-xl' => ! isset($visual), 'max-w-md' => isset($visual)])>
                 <div class="mb-8 flex flex-col items-center lg:mb-9">
                     @isset($visual)

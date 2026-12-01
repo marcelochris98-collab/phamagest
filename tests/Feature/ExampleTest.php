@@ -20,6 +20,7 @@ class ExampleTest extends TestCase
             ->assertSeeText('Croissance')
             ->assertSeeText('Entreprise')
             ->assertSeeText('Tarif à venir')
+            ->assertSee('data-testimonials-viewport', false)
             ->assertSee(route('register'))
             ->assertSee(route('login'));
     }

@@ -14,7 +14,10 @@ class AuthenticationTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response->assertOk()
+            ->assertSee('lg:order-1', false)
+            ->assertSee('lg:order-2', false)
+            ->assertSee('images/pharmagest-connexion.webp', false);
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void

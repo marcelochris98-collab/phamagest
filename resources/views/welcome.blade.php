@@ -293,6 +293,41 @@
             </div>
         </section>
 
+        <section id="temoignages" data-testimonials class="overflow-x-clip border-t border-slate-200 bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10" aria-labelledby="landing-testimonials-title">
+            <div class="mx-auto max-w-6xl">
+                <div class="flex flex-wrap items-end justify-between gap-5">
+                    <div>
+                        <h2 id="landing-testimonials-title" class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Témoignages</h2>
+                        <p id="landing-testimonials-note" class="mt-2 text-sm leading-6 text-slate-600">Exemples fictifs d’utilisation de PharmaGest.</p>
+                    </div>
+                    <div class="items-center gap-2" data-testimonials-controls hidden>
+                        <button type="button" data-testimonials-pause aria-controls="landing-testimonials-list" class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">Mettre en pause</button>
+                        <button type="button" data-testimonials-prev aria-label="Témoignage précédent" aria-controls="landing-testimonials-list" class="rounded-xl border border-slate-200 px-3 py-2 text-slate-700 hover:bg-slate-100"><span aria-hidden="true">←</span></button>
+                        <button type="button" data-testimonials-next aria-label="Témoignage suivant" aria-controls="landing-testimonials-list" class="rounded-xl border border-slate-200 px-3 py-2 text-slate-700 hover:bg-slate-100"><span aria-hidden="true">→</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="landing-testimonials-list" data-testimonials-viewport tabindex="0" role="region" aria-label="Liste défilante des témoignages" aria-describedby="landing-testimonials-note" class="landing-testimonials-viewport mt-6 pb-4">
+                <ul class="landing-testimonials-track">
+                    @foreach ([
+                        'Gestion des stocks' => 'Avant de valider une commande, je vérifie les lots proches de la péremption et ceux que nous pouvons encore vendre.',
+                        'Réception des commandes' => 'Quand une livraison arrive en deux fois, je saisis les quantités reçues et je retrouve le reste sur la même commande.',
+                        'Vente et facturation' => 'Je retrouve la facture d’origine même après la mise à jour de la fiche du client.',
+                        'Suivi des mouvements' => 'Quand une quantité change, je retrouve le lot concerné, le motif et la personne qui a enregistré le mouvement.',
+                        'Catalogue fournisseurs' => 'Pour un même produit, je garde les références, prix d’achat et délais de chaque fournisseur.'
+                    ] as $role => $quote)
+                        <li class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-7">
+                            <figure class="flex h-full flex-col">
+                                <blockquote class="flex-1 text-base leading-7 text-slate-900">« {{ $quote }} »</blockquote>
+                                <figcaption class="mt-5 border-t border-slate-200 pt-4 text-sm font-semibold text-emerald-700">{{ $role }}</figcaption>
+                            </figure>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+
         <section id="forfaits" class="border-y border-slate-100 bg-slate-50/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
             <div class="mx-auto max-w-7xl">
                 <div data-landing-reveal class="mx-auto max-w-2xl text-center">
